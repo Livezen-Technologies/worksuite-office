@@ -10,6 +10,9 @@
   Manager at license.worksuitecloud.com instead of the Download Center.
   Builds keep using the Download Center until WorkSuite switches licensing
   over; a build setting chooses the server.
+* The License Manager's licence key (ws-lic-1) is built into the app, so
+  licences it signs verify offline without a build setting. Office uses
+  the same key as the other WorkSuite apps.
 
 ### Fixes
 

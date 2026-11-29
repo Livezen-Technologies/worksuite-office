@@ -22,15 +22,25 @@ export function canonicalJson(v: unknown): string {
 }
 
 /**
- * The WorkSuite Office licence key(s) (raw 32-byte Ed25519 public keys, base64): the Update Center signs licences
- * with its own licence key, never the release key (worksite-download OfficeLicenseService, config licenseKeyId), and
- * publishes it at https://download.worksuitecloud.com/api/v1/license/keys. The build pins the production key:
- * the WS_LICENSE_PUBLIC_KEYS repository variable (comma-separated) is baked into the bundle by scripts/bundle.mjs,
- * which fails the build on a malformed key. WS_AI_LICENSE_KEYS adds keys at run time (a local Update Center in
- * development, or a rotation's next key).
+ * The WorkSuite Office licence keys (raw 32-byte Ed25519 public keys, base64).
+ *
+ * Pinned in code: the License Manager's production licence key `ws-lic-1` (license.worksuitecloud.com, lic_manager
+ * P7 prod, Vault transit, non-exportable). Office reuses it, with no separate Office key (owner decision 2026-11-29).
+ * It verifies licences only, never the model catalog or manifests (those use BUILTIN_KEYS / WS_AI_TRUSTED_KEYS).
+ *
+ * Added to it: the WS_LICENSE_PUBLIC_KEYS repository variable (comma-separated, base64 or the base64url that
+ * `GET /api/v1/keys` prints), baked into the bundle by scripts/bundle.mjs, which fails the build on a malformed key;
+ * and WS_AI_LICENSE_KEYS at run time (a local server in development, or a rotation's next key). A rotation of
+ * ws-lic-1 is a release that adds the new key here.
  */
+export const PINNED_LICENSE_KEYS: Readonly<Record<string, string>> = {
+  "ws-lic-1": "QlPjdIeUQFIofogKJZKOqwYSLYa8vV34N8dDJT+xr2Y=",
+};
 declare const __WS_LICENSE_PUBLIC_KEYS__: string | undefined;
-export const BUILTIN_LICENSE_KEYS: string[] = splitKeys(typeof __WS_LICENSE_PUBLIC_KEYS__ === "string" ? __WS_LICENSE_PUBLIC_KEYS__ : "");
+export const BUILTIN_LICENSE_KEYS: string[] = [...new Set([
+  ...Object.values(PINNED_LICENSE_KEYS),
+  ...splitKeys(typeof __WS_LICENSE_PUBLIC_KEYS__ === "string" ? __WS_LICENSE_PUBLIC_KEYS__ : ""),
+])];
 
 export function splitKeys(list: string): string[] {
   return list.split(",").map((s) => s.trim()).filter(Boolean);

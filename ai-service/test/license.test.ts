@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { LicenseStore, LICENSE_VERSION, deviceId, parseLicense, type LicenseDoc } from "../src/license";
-import { signDoc, publicKeyFromRaw } from "../src/signing";
+import { BUILTIN_KEYS, BUILTIN_LICENSE_KEYS, PINNED_LICENSE_KEYS, licenseKeys, signDoc, publicKeyFromRaw } from "../src/signing";
 
 // a throwaway signing key, injected as the trust root
 function keypair() {
@@ -312,5 +312,30 @@ describe("licence server switch (License Manager P14, decision D3)", () => {
     try {
       expect(await s.activate("WSO-7H2KQ-ENXNX-QN54K-ZCP9J")).toMatchObject({ plan: "pro", active: true, licenseId: "olic_01", online: "active" });
     } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+});
+
+describe("the pinned licence key (ws-lic-1, shared with the other WorkSuite apps)", () => {
+  it("is the License Manager's production key, a valid Ed25519 public key, in the built-in list", () => {
+    expect(PINNED_LICENSE_KEYS).toEqual({ "ws-lic-1": "QlPjdIeUQFIofogKJZKOqwYSLYa8vV34N8dDJT+xr2Y=" });
+    const k = publicKeyFromRaw(PINNED_LICENSE_KEYS["ws-lic-1"]!);
+    expect(k.asymmetricKeyType).toBe("ed25519");
+    expect(BUILTIN_LICENSE_KEYS).toContain(PINNED_LICENSE_KEYS["ws-lic-1"]);
+    expect(licenseKeys({} as NodeJS.ProcessEnv)).toHaveLength(BUILTIN_LICENSE_KEYS.length);
+    // Never a model-catalog or manifest key.
+    expect(BUILTIN_KEYS).not.toContain(PINNED_LICENSE_KEYS["ws-lic-1"]);
+  });
+
+  it("a licence signed by a test key verifies only while that key is pinned", async () => {
+    const test = keypair();
+    const dir = mkdtempSync(join(tmpdir(), "lic-"));
+    const offline = async () => { throw new Error("offline"); };
+    const make = (env: Record<string, string>) => new LicenseStore(dir, () => licenseKeys(env as NodeJS.ProcessEnv), offline as unknown as typeof fetch,
+      env as NodeJS.ProcessEnv, "https://uc.test/api/v1/license");
+    // The production pins only: the test signature is refused.
+    expect(make({}).verify(JSON.parse(license(test.seed)) as LicenseDoc)).toEqual({ ok: false, reason: "bad_signature" });
+    // The test key pinned (WS_AI_LICENSE_KEYS): accepted.
+    expect(make({ WS_AI_LICENSE_KEYS: test.pub }).verify(JSON.parse(license(test.seed)) as LicenseDoc)).toEqual({ ok: true });
+    rmSync(dir, { recursive: true, force: true });
   });
 });

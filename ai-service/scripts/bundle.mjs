@@ -5,9 +5,9 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-// The production licence public key(s), from the build's WS_LICENSE_PUBLIC_KEYS (a repository variable): raw 32-byte
-// Ed25519 keys, base64, comma-separated. A malformed one stops the build rather than shipping an app that rejects
-// every licence.
+// Extra licence public keys, from the build's WS_LICENSE_PUBLIC_KEYS (a repository variable): raw 32-byte Ed25519
+// keys, base64, comma-separated, added to the License Manager's ws-lic-1 that src/signing.ts pins in code. A malformed
+// one stops the build rather than shipping an app that rejects every licence.
 // The License Manager publishes its keys (GET /api/v1/keys) in base64url; they are normalised to base64 here.
 const licenseKeys = (process.env.WS_LICENSE_PUBLIC_KEYS || "").split(",").map((s) => s.trim()).filter(Boolean)
   .map((k) => (/[-_]/.test(k) || !/=$/.test(k) ? Buffer.from(k, "base64url").toString("base64") : k));
@@ -25,7 +25,7 @@ if (licenseAuthority !== "dc" && licenseAuthority !== "lm") {
   process.exit(1);
 }
 console.log(`Licence server: ${licenseAuthority}`);
-console.log(licenseKeys.length ? `Licence keys pinned: ${licenseKeys.length}` : "Licence keys pinned: none (licences need WS_AI_LICENSE_KEYS at run time)");
+console.log(`Licence keys pinned: ws-lic-1 (in code)${licenseKeys.length ? ` + ${licenseKeys.length} from WS_LICENSE_PUBLIC_KEYS` : ""}`);
 await build({
   entryPoints: [resolve(root, "src/cli.ts")],
   outfile: resolve(root, "dist/worksuite-ai.cjs"),
