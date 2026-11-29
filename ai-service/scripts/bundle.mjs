@@ -8,13 +8,23 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // The production licence public key(s), from the build's WS_LICENSE_PUBLIC_KEYS (a repository variable): raw 32-byte
 // Ed25519 keys, base64, comma-separated. A malformed one stops the build rather than shipping an app that rejects
 // every licence.
-const licenseKeys = (process.env.WS_LICENSE_PUBLIC_KEYS || "").split(",").map((s) => s.trim()).filter(Boolean);
+// The License Manager publishes its keys (GET /api/v1/keys) in base64url; they are normalised to base64 here.
+const licenseKeys = (process.env.WS_LICENSE_PUBLIC_KEYS || "").split(",").map((s) => s.trim()).filter(Boolean)
+  .map((k) => (/[-_]/.test(k) || !/=$/.test(k) ? Buffer.from(k, "base64url").toString("base64") : k));
 for (const k of licenseKeys) {
   if (!/^[A-Za-z0-9+/]+={0,2}$/.test(k) || Buffer.from(k, "base64").length !== 32) {
     console.error(`WS_LICENSE_PUBLIC_KEYS: "${k}" is not a base64 Ed25519 public key (32 bytes)`);
     process.exit(1);
   }
 }
+// Which licence server the build talks to (WS_LICENSE_AUTHORITY, a repository variable): "dc" (the Download
+// Center, the default) or "lm" (the License Manager, after its cut-over). Anything else stops the build.
+const licenseAuthority = (process.env.WS_LICENSE_AUTHORITY || "dc").trim().toLowerCase();
+if (licenseAuthority !== "dc" && licenseAuthority !== "lm") {
+  console.error(`WS_LICENSE_AUTHORITY: "${licenseAuthority}" is not dc or lm`);
+  process.exit(1);
+}
+console.log(`Licence server: ${licenseAuthority}`);
 console.log(licenseKeys.length ? `Licence keys pinned: ${licenseKeys.length}` : "Licence keys pinned: none (licences need WS_AI_LICENSE_KEYS at run time)");
 await build({
   entryPoints: [resolve(root, "src/cli.ts")],
@@ -23,6 +33,6 @@ await build({
   alias: { "@worksuite/sinhala-core": resolve(root, "../sinhala/core/src/index.ts") },
   // ws's optional native helpers and pdf.js's optional canvas (drawing, unused: only text is read)
   external: ["bufferutil", "utf-8-validate", "canvas"],
-  define: { __WS_LICENSE_PUBLIC_KEYS__: JSON.stringify(licenseKeys.join(",")) },
+  define: { __WS_LICENSE_PUBLIC_KEYS__: JSON.stringify(licenseKeys.join(",")), __WS_LICENSE_AUTHORITY__: JSON.stringify(licenseAuthority) },
   logLevel: "info",
 });

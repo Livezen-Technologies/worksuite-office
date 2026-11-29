@@ -242,3 +242,75 @@ describe("LicenseStore — activation keys (WSO-…) redeemed at the Update Cent
     expect(isActivationKey('{"v":1}')).toBe(false);
   });
 });
+
+describe("licence server switch (License Manager P14, decision D3)", () => {
+  it("defaults to the Download Center; WS_AI_LICENSE_AUTHORITY=lm picks the License Manager; WS_AI_LICENSE_URL wins", async () => {
+    const { licenseAuthority, licenseBaseUrl, LICENSE_URLS } = await import("../src/license");
+    expect(licenseAuthority({} as NodeJS.ProcessEnv)).toBe("dc");
+    expect(licenseBaseUrl({} as NodeJS.ProcessEnv)).toBe("https://download.worksuitecloud.com/api/v1/license");
+    expect(licenseAuthority({ WS_AI_LICENSE_AUTHORITY: "nonsense" } as NodeJS.ProcessEnv)).toBe("dc");
+    expect(licenseAuthority({ WS_AI_LICENSE_AUTHORITY: " LM " } as NodeJS.ProcessEnv)).toBe("lm");
+    expect(licenseBaseUrl({ WS_AI_LICENSE_AUTHORITY: "lm" } as NodeJS.ProcessEnv)).toBe(LICENSE_URLS.lm);
+    expect(LICENSE_URLS.lm).toBe("https://license.worksuitecloud.com/api/v1/license");
+    expect(licenseBaseUrl({ WS_AI_LICENSE_AUTHORITY: "lm", WS_AI_LICENSE_URL: "http://localhost:8420/api/v1/license/" } as NodeJS.ProcessEnv)).toBe("http://localhost:8420/api/v1/license");
+  });
+
+  it("the store calls the server its env names", async () => {
+    const { seed, pub } = keypair();
+    const urls: string[] = [];
+    const fetcher = (async (url: string) => { urls.push(url); return new Response(JSON.stringify({ status: "active" }), { status: 200 }); }) as unknown as typeof fetch;
+    const dir = mkdtempSync(join(tmpdir(), "lic-"));
+    try {
+      const s = new LicenseStore(dir, () => [publicKeyFromRaw(pub)], fetcher, { WS_AI_LICENSE_AUTHORITY: "lm" } as NodeJS.ProcessEnv);
+      await s.activate(license(seed));
+      expect(urls).toEqual(["https://license.worksuitecloud.com/api/v1/license/activate"]);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  // The License Manager answers every Office write with 503 LICENSING_UNAVAILABLE until its cut-over.
+  const unavailable = (async () => new Response(JSON.stringify({ error: { code: "LICENSING_UNAVAILABLE", message: "Licensing is moving; keep the current licence and retry later.", details: {} } }), { status: 503 })) as unknown as typeof fetch;
+
+  it("a 503 on redeem is 'try again later', not 'invalid key'", async () => {
+    const { pub } = keypair();
+    const { s, dir } = store({ pub, fetcher: unavailable });
+    try {
+      await expect(s.activate("WSO-7H2KQ-ENXNX-QN54K-ZCP9J")).rejects.toMatchObject({ code: "capability_unavailable", detail: { reason: "LICENSING_UNAVAILABLE" } });
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  it("a 503 on activate or validate keeps the signed licence and its grace clock", async () => {
+    const { seed, pub } = keypair();
+    let t = Date.parse("2026-12-01T00:00:00Z");
+    let up = true;
+    const fetcher = (async (url: string, init?: RequestInit) => (up ? new Response(JSON.stringify({ status: "active" }), { status: 200 }) : unavailable(url, init))) as unknown as typeof fetch;
+    const { s, dir } = store({ pub, fetcher, now: () => t, pro: ["ocr"] });
+    try {
+      const first = await s.activate(license(seed));
+      expect(first).toMatchObject({ plan: "pro", online: "active" });
+      up = false;
+      t += 20 * 24 * 3600 * 1000;
+      const st = await s.refresh();
+      expect(st).toMatchObject({ plan: "pro", active: true, online: "active", lastOnlineOk: first.lastOnlineOk });
+      expect(s.entitled("ocr")).toBe(true);
+      t += 11 * 24 * 3600 * 1000; // 31 days without an online OK: the 30-day grace still applies
+      expect(s.status()).toMatchObject({ plan: "free", reason: "grace_expired" });
+      // and a fresh activation while the server is unavailable still works offline
+      const { s: s2, dir: d2 } = store({ pub, fetcher: unavailable, pro: ["ocr"] });
+      expect(await s2.activate(license(seed))).toMatchObject({ plan: "pro", active: true, online: "unknown" });
+      rmSync(d2, { recursive: true, force: true });
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  it("reads the License Manager's Office answers (status, license_id, framed .wslicense text)", async () => {
+    const { seed, pub } = keypair();
+    const framed = (txt: string) => `-----BEGIN WORKSUITE LICENSE-----\n${Buffer.from(txt).toString("base64").replace(/(.{64})/g, "$1\n")}\n-----END WORKSUITE LICENSE-----\n`;
+    const signed = license(seed, { licenseId: "olic_01", device: deviceId(), seats: 3, issuedTo: "Acme Ltd" });
+    const fetcher = (async (url: string) => url.endsWith("/redeem")
+      ? new Response(JSON.stringify({ status: "active", license_id: "olic_01", license: framed(signed) }), { status: 200 })
+      : new Response(JSON.stringify({ status: "active", license: framed(signed) }), { status: 200 })) as unknown as typeof fetch;
+    const { s, dir } = store({ pub, fetcher });
+    try {
+      expect(await s.activate("WSO-7H2KQ-ENXNX-QN54K-ZCP9J")).toMatchObject({ plan: "pro", active: true, licenseId: "olic_01", online: "active" });
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+});

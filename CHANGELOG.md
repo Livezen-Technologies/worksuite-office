@@ -1,5 +1,24 @@
 # Change log
 
+## 10.1.116
+
+### New features
+
+#### WorkSuite Office Pro
+
+* WorkSuite Office can check licences with the new WorkSuite License
+  Manager at license.worksuitecloud.com instead of the Download Center.
+  Builds keep using the Download Center until WorkSuite switches licensing
+  over; a build setting chooses the server.
+
+### Fixes
+
+#### WorkSuite Office Pro
+
+* When the licence server is busy or being moved, activating a key says
+  "try again in a few minutes" instead of calling the key invalid. Pro
+  already activated keeps working within its 30-day offline grace.
+
 ## 10.1.115
 
 ### Fixes

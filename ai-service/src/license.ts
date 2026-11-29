@@ -3,7 +3,9 @@
 // Trust model (the same Ed25519 root as the catalog and models, signing.ts):
 //   - A license is a small JSON document signed by WorkSuite's release key. The signature is verified
 //     OFFLINE against the pinned public keys, so Pro works with no network and cannot be forged.
-//   - An ONLINE check with the Update Center (download center) adds revocation and seat enforcement.
+//   - An ONLINE check with the licence server adds revocation and seat enforcement. Which server is a switch
+//     (licenseAuthority below): "dc" (the Download Center, today's default) or "lm" (the License Manager at
+//     license.worksuitecloud.com, decision D3: Office goes there directly, with no Download Center proxy).
 //     It is not required to use Pro: when the Update Center cannot be reached the last good offline
 //     entitlement stands for GRACE_MS, then Pro is suspended until the next successful check.
 //
@@ -21,6 +23,32 @@ import { checkSignature } from "./signing";
 
 export const LICENSE_VERSION = 1;
 const GRACE_MS = 30 * 24 * 3600 * 1000; // offline grace after the last good online check
+
+/** The licence servers, by authority. Both answer the same shapes (POST /redeem, /activate, /validate, /deactivate). */
+export const LICENSE_URLS = {
+  dc: "https://download.worksuitecloud.com/api/v1/license",
+  lm: "https://license.worksuitecloud.com/api/v1/license",
+} as const;
+export type LicenseAuthority = keyof typeof LICENSE_URLS;
+
+/**
+ * Which licence server this build talks to. The build bakes WS_LICENSE_AUTHORITY (a repository variable,
+ * scripts/bundle.mjs); WS_AI_LICENSE_AUTHORITY overrides it at run time (managed config, testing). Anything but
+ * "lm" is "dc", so a build without the variable behaves as before. It flips to "lm" only after the License
+ * Manager's cut-over (lic_manager docs/CUTOVER.md, LM_AUTHORITY=lm): before that the License Manager answers
+ * Office writes with 503 LICENSING_UNAVAILABLE.
+ */
+declare const __WS_LICENSE_AUTHORITY__: string | undefined;
+export function licenseAuthority(env: NodeJS.ProcessEnv = process.env): LicenseAuthority {
+  const baked = typeof __WS_LICENSE_AUTHORITY__ === "string" ? __WS_LICENSE_AUTHORITY__ : "";
+  const v = (env.WS_AI_LICENSE_AUTHORITY || baked || "dc").trim().toLowerCase();
+  return v === "lm" ? "lm" : "dc";
+}
+
+/** The licence API base: WS_AI_LICENSE_URL when set (a local server in development), else the authority's URL. */
+export function licenseBaseUrl(env: NodeJS.ProcessEnv = process.env): string {
+  return (env.WS_AI_LICENSE_URL || LICENSE_URLS[licenseAuthority(env)]).replace(/\/+$/, "");
+}
 
 /** The Pro feature keys. A key here is gated; anything not listed is Free. Policy or
  * WS_AI_PRO_FEATURES can extend it; WS_AI_LICENSE_ALL=1 unlocks everything (managed config). */
@@ -87,7 +115,7 @@ export class LicenseStore {
     private keys: () => KeyObject[],
     private fetcher: Fetcher = fetch,
     private env: NodeJS.ProcessEnv = process.env,
-    private baseUrl = process.env.WS_AI_LICENSE_URL || "https://download.worksuitecloud.com/api/v1/license",
+    private baseUrl = licenseBaseUrl(env),
     private now: () => number = Date.now,
     private extraPro: readonly string[] = [],
   ) {
@@ -198,6 +226,10 @@ export class LicenseStore {
     const j = (await res.json().catch(() => ({}))) as { license?: string; error?: { code?: string; message?: string } };
     if (!res.ok || typeof j.license !== "string") {
       const code = j.error?.code || `HTTP_${res.status}`;
+      // 429 and 5xx are transient (the License Manager answers 503 LICENSING_UNAVAILABLE until its cut-over):
+      // say "try again later", never "this key is invalid".
+      if (res.status === 429 || res.status >= 500)
+        throw new ApiError("capability_unavailable", "The WorkSuite licence server is busy. Try again in a few minutes.", { reason: code });
       const message = j.error?.message || "The licence server could not activate this key.";
       throw new ApiError(res.status === 409 || res.status === 403 ? "forbidden_by_policy" : "bad_request", message, { reason: code });
     }
