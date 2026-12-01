@@ -30,6 +30,11 @@ The setup is described in worksite-download's `docs/sparkle.md`.
 **Windows and Linux** do not update themselves yet. The Windows update service is not built, and the Windows
 installers are not code signed, which the service requires.
 
+### WorkSuite integration
+
+How WorkSuite Office uses the WorkSuite shell, OneAuth sign-in and the other WorkSuite apps, and what is still
+missing: [docs/worksuite-integration.md](docs/worksuite-integration.md).
+
 ### Versions
 
 The version is in `VERSION.txt`. Every change that ships gets a new one, set with `build/set-version.sh`, with its
