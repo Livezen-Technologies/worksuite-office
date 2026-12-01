@@ -32,7 +32,7 @@ installers are not code signed, which the service requires.
 
 ### WorkSuite integration
 
-How WorkSuite Office uses the WorkSuite shell, OneAuth sign-in and the other WorkSuite apps, and what is still
+How WorkSuite Office uses the WorkSuite admin shell, OneAuth sign-in and the other WorkSuite apps, and what is still
 missing: [docs/worksuite-integration.md](docs/worksuite-integration.md).
 
 ### Versions
