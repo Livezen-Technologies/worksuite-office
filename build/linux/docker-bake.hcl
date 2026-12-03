@@ -13,7 +13,7 @@ variable "TAG" {
 }
 
 variable "PRODUCT_VERSION" {
-  default = "10.1.115"
+  default = "10.1.116"
 }
 
 variable "BUILD_NUMBER" {

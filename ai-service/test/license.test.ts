@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { LicenseStore, LICENSE_VERSION, deviceId, parseLicense, type LicenseDoc } from "../src/license";
-import { signDoc, publicKeyFromRaw } from "../src/signing";
+import { BUILTIN_KEYS, BUILTIN_LICENSE_KEYS, PINNED_LICENSE_KEYS, licenseKeys, signDoc, publicKeyFromRaw } from "../src/signing";
 
 // a throwaway signing key, injected as the trust root
 function keypair() {
@@ -240,5 +240,102 @@ describe("LicenseStore — activation keys (WSO-…) redeemed at the Update Cent
     expect(isActivationKey("ws0 7h2kq enxnx qn54k zcp9j")).toBe(true);
     expect(isActivationKey("WSO-1234")).toBe(false);
     expect(isActivationKey('{"v":1}')).toBe(false);
+  });
+});
+
+describe("licence server switch (License Manager P14, decision D3)", () => {
+  it("defaults to the Download Center; WS_AI_LICENSE_AUTHORITY=lm picks the License Manager; WS_AI_LICENSE_URL wins", async () => {
+    const { licenseAuthority, licenseBaseUrl, LICENSE_URLS } = await import("../src/license");
+    expect(licenseAuthority({} as NodeJS.ProcessEnv)).toBe("dc");
+    expect(licenseBaseUrl({} as NodeJS.ProcessEnv)).toBe("https://download.worksuitecloud.com/api/v1/license");
+    expect(licenseAuthority({ WS_AI_LICENSE_AUTHORITY: "nonsense" } as NodeJS.ProcessEnv)).toBe("dc");
+    expect(licenseAuthority({ WS_AI_LICENSE_AUTHORITY: " LM " } as NodeJS.ProcessEnv)).toBe("lm");
+    expect(licenseBaseUrl({ WS_AI_LICENSE_AUTHORITY: "lm" } as NodeJS.ProcessEnv)).toBe(LICENSE_URLS.lm);
+    expect(LICENSE_URLS.lm).toBe("https://license.worksuitecloud.com/api/v1/license");
+    expect(licenseBaseUrl({ WS_AI_LICENSE_AUTHORITY: "lm", WS_AI_LICENSE_URL: "http://localhost:8420/api/v1/license/" } as NodeJS.ProcessEnv)).toBe("http://localhost:8420/api/v1/license");
+  });
+
+  it("the store calls the server its env names", async () => {
+    const { seed, pub } = keypair();
+    const urls: string[] = [];
+    const fetcher = (async (url: string) => { urls.push(url); return new Response(JSON.stringify({ status: "active" }), { status: 200 }); }) as unknown as typeof fetch;
+    const dir = mkdtempSync(join(tmpdir(), "lic-"));
+    try {
+      const s = new LicenseStore(dir, () => [publicKeyFromRaw(pub)], fetcher, { WS_AI_LICENSE_AUTHORITY: "lm" } as NodeJS.ProcessEnv);
+      await s.activate(license(seed));
+      expect(urls).toEqual(["https://license.worksuitecloud.com/api/v1/license/activate"]);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  // The License Manager answers every Office write with 503 LICENSING_UNAVAILABLE until its cut-over.
+  const unavailable = (async () => new Response(JSON.stringify({ error: { code: "LICENSING_UNAVAILABLE", message: "Licensing is moving; keep the current licence and retry later.", details: {} } }), { status: 503 })) as unknown as typeof fetch;
+
+  it("a 503 on redeem is 'try again later', not 'invalid key'", async () => {
+    const { pub } = keypair();
+    const { s, dir } = store({ pub, fetcher: unavailable });
+    try {
+      await expect(s.activate("WSO-7H2KQ-ENXNX-QN54K-ZCP9J")).rejects.toMatchObject({ code: "capability_unavailable", detail: { reason: "LICENSING_UNAVAILABLE" } });
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  it("a 503 on activate or validate keeps the signed licence and its grace clock", async () => {
+    const { seed, pub } = keypair();
+    let t = Date.parse("2026-12-01T00:00:00Z");
+    let up = true;
+    const fetcher = (async (url: string, init?: RequestInit) => (up ? new Response(JSON.stringify({ status: "active" }), { status: 200 }) : unavailable(url, init))) as unknown as typeof fetch;
+    const { s, dir } = store({ pub, fetcher, now: () => t, pro: ["ocr"] });
+    try {
+      const first = await s.activate(license(seed));
+      expect(first).toMatchObject({ plan: "pro", online: "active" });
+      up = false;
+      t += 20 * 24 * 3600 * 1000;
+      const st = await s.refresh();
+      expect(st).toMatchObject({ plan: "pro", active: true, online: "active", lastOnlineOk: first.lastOnlineOk });
+      expect(s.entitled("ocr")).toBe(true);
+      t += 11 * 24 * 3600 * 1000; // 31 days without an online OK: the 30-day grace still applies
+      expect(s.status()).toMatchObject({ plan: "free", reason: "grace_expired" });
+      // and a fresh activation while the server is unavailable still works offline
+      const { s: s2, dir: d2 } = store({ pub, fetcher: unavailable, pro: ["ocr"] });
+      expect(await s2.activate(license(seed))).toMatchObject({ plan: "pro", active: true, online: "unknown" });
+      rmSync(d2, { recursive: true, force: true });
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  it("reads the License Manager's Office answers (status, license_id, framed .wslicense text)", async () => {
+    const { seed, pub } = keypair();
+    const framed = (txt: string) => `-----BEGIN WORKSUITE LICENSE-----\n${Buffer.from(txt).toString("base64").replace(/(.{64})/g, "$1\n")}\n-----END WORKSUITE LICENSE-----\n`;
+    const signed = license(seed, { licenseId: "olic_01", device: deviceId(), seats: 3, issuedTo: "Acme Ltd" });
+    const fetcher = (async (url: string) => url.endsWith("/redeem")
+      ? new Response(JSON.stringify({ status: "active", license_id: "olic_01", license: framed(signed) }), { status: 200 })
+      : new Response(JSON.stringify({ status: "active", license: framed(signed) }), { status: 200 })) as unknown as typeof fetch;
+    const { s, dir } = store({ pub, fetcher });
+    try {
+      expect(await s.activate("WSO-7H2KQ-ENXNX-QN54K-ZCP9J")).toMatchObject({ plan: "pro", active: true, licenseId: "olic_01", online: "active" });
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+});
+
+describe("the pinned licence key (ws-lic-1, shared with the other WorkSuite apps)", () => {
+  it("is the License Manager's production key, a valid Ed25519 public key, in the built-in list", () => {
+    expect(PINNED_LICENSE_KEYS).toEqual({ "ws-lic-1": "QlPjdIeUQFIofogKJZKOqwYSLYa8vV34N8dDJT+xr2Y=" });
+    const k = publicKeyFromRaw(PINNED_LICENSE_KEYS["ws-lic-1"]!);
+    expect(k.asymmetricKeyType).toBe("ed25519");
+    expect(BUILTIN_LICENSE_KEYS).toContain(PINNED_LICENSE_KEYS["ws-lic-1"]);
+    expect(licenseKeys({} as NodeJS.ProcessEnv)).toHaveLength(BUILTIN_LICENSE_KEYS.length);
+    // Never a model-catalog or manifest key.
+    expect(BUILTIN_KEYS).not.toContain(PINNED_LICENSE_KEYS["ws-lic-1"]);
+  });
+
+  it("a licence signed by a test key verifies only while that key is pinned", async () => {
+    const test = keypair();
+    const dir = mkdtempSync(join(tmpdir(), "lic-"));
+    const offline = async () => { throw new Error("offline"); };
+    const make = (env: Record<string, string>) => new LicenseStore(dir, () => licenseKeys(env as NodeJS.ProcessEnv), offline as unknown as typeof fetch,
+      env as NodeJS.ProcessEnv, "https://uc.test/api/v1/license");
+    // The production pins only: the test signature is refused.
+    expect(make({}).verify(JSON.parse(license(test.seed)) as LicenseDoc)).toEqual({ ok: false, reason: "bad_signature" });
+    // The test key pinned (WS_AI_LICENSE_KEYS): accepted.
+    expect(make({ WS_AI_LICENSE_KEYS: test.pub }).verify(JSON.parse(license(test.seed)) as LicenseDoc)).toEqual({ ok: true });
+    rmSync(dir, { recursive: true, force: true });
   });
 });
