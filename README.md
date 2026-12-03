@@ -1,5 +1,7 @@
 # WorkSuite Office
 
+**Website:** [WorkSuite Office on worksuitecloud.com](https://worksuitecloud.com/products/office/)
+
 WorkSuite Office is the desktop office suite for [WorkSuite](https://worksuite.lk): text, spreadsheet,
 presentation and PDF editors for Windows and Linux. It is a rebranded build of
 [Euro-Office DesktopEditors](https://github.com/Euro-Office/DesktopEditors), itself a fork of
@@ -52,6 +54,11 @@ The setup is described in worksite-download's `docs/sparkle.md`.
 
 **Windows and Linux** do not update themselves yet. The Windows update service is not built, and the Windows
 installers are not code signed, which the service requires.
+
+### WorkSuite integration
+
+How WorkSuite Office uses the WorkSuite admin shell, OneAuth sign-in and the other WorkSuite apps, and what is still
+missing: [docs/worksuite-integration.md](docs/worksuite-integration.md).
 
 ### Versions
 
