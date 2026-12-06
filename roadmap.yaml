@@ -18,3 +18,17 @@ items:
     target: unscheduled
     status: planned
     notes: "Title bar, tabs and menus are drawn natively and cannot host the web layout; branding only."
+  - id: SSO-ONEAUTH
+    title: "OneAuth-only sign-in inventory and follow-up (global rule §5)"
+    area: Platform
+    priority: P2
+    target: unscheduled
+    status: planned
+    notes: "Already OneAuth-only (desktop PKCE client, refresh token in the OS keychain); no own login, no admin area, no break-glass account. Confirm the registered desktop client id."
+  - id: COMMERCE-STORE-FINANCE
+    title: "Plans and payments through the Cloud Admin Store and WorkSuite Finance (global rule §10)"
+    area: Platform
+    priority: P3
+    target: unscheduled
+    status: planned
+    notes: "Office sells nothing today (free AGPL desktop app, no payment code). If licences or seats are sold: Store provisioning module, Finance product and prices, order.paid / subscription.* events."
