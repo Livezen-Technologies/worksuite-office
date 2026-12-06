@@ -27,6 +27,10 @@
   ],
   "commits": [
     {
+      "sha": "47ae3db98996edd745a38542ab3f259e5301d8ed",
+      "subject": "Spellchecker: add roadmap"
+    },
+    {
       "sha": "393d6e3c2717e1086c5c86f6bebfbb5e8957b447",
       "subject": "Release 9.3.10"
     },
@@ -62,35 +66,35 @@
   "checks": {
     "unit": {
       "required": true,
-      "at": "2026-12-06T13:13:45Z",
+      "at": "2026-12-06T13:35:19Z",
       "where": "local",
-      "commit": "393d6e3c2717e1086c5c86f6bebfbb5e8957b447",
+      "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
       "status": "passed",
       "exit_code": 0,
       "passed": null,
       "failed": null,
       "skipped": null,
-      "duration_s": 0.4,
-      "log": "test_online_branding_without_desktop_sources (test_product_name.ProductNameTests.test_online_branding_without_desktop_sources) ... ok\ntest_prose_and_compatibility_identifiers (test_product_name.ProductNameTests.test_prose_and_compatibility_identifiers) ... ok\ntest_resource_encodings_theme_package_and_repeat_run (test_product_name.ProductNameTests.test_resource_encodings_theme_package_and_repeat_run) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.064s\n\nOK\nWorkSuite Document Engine: branded 2 source/resource files as WorkSuite Office\nWorkSuite Document Engine: branded 0 source/resource files as WorkSuite Office\nWorkSuite Document Engine: branded 0 source/resource files as WorkSuite Office"
+      "duration_s": 0.2,
+      "log": "test_online_branding_without_desktop_sources (test_product_name.ProductNameTests.test_online_branding_without_desktop_sources) ... ok\ntest_prose_and_compatibility_identifiers (test_product_name.ProductNameTests.test_prose_and_compatibility_identifiers) ... ok\ntest_resource_encodings_theme_package_and_repeat_run (test_product_name.ProductNameTests.test_resource_encodings_theme_package_and_repeat_run) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.035s\n\nOK\nWorkSuite Document Engine: branded 2 source/resource files as WorkSuite Office\nWorkSuite Document Engine: branded 0 source/resource files as WorkSuite Office\nWorkSuite Document Engine: branded 0 source/resource files as WorkSuite Office"
     },
     "integration": {
       "required": true,
-      "at": "2026-12-06T13:13:46Z",
+      "at": "2026-12-06T13:35:20Z",
       "where": "local",
-      "commit": "393d6e3c2717e1086c5c86f6bebfbb5e8957b447",
+      "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
       "status": "passed",
       "exit_code": 0,
       "passed": null,
       "failed": null,
       "skipped": null,
-      "duration_s": 0.3,
+      "duration_s": 0.1,
       "log": "Version 9.3.10 everywhere, with its changelog and release notes."
     },
     "e2e": {
       "required": true,
-      "at": "2026-12-06T13:13:46Z",
+      "at": "2026-12-06T13:35:20Z",
       "where": "local",
-      "commit": "393d6e3c2717e1086c5c86f6bebfbb5e8957b447",
+      "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
       "status": "failed",
       "exit_code": 1,
       "passed": null,
@@ -101,62 +105,61 @@
     },
     "build": {
       "required": true,
-      "at": "2026-12-06T13:13:46Z",
+      "at": "2026-12-06T13:35:20Z",
       "where": "local",
-      "commit": "393d6e3c2717e1086c5c86f6bebfbb5e8957b447",
+      "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
       "status": "passed",
       "exit_code": 0,
       "passed": null,
       "failed": null,
       "skipped": null,
-      "duration_s": 0.6,
+      "duration_s": 0.2,
       "log": ""
     },
     "lint": {
       "required": true,
-      "at": "2026-12-06T13:13:47Z",
+      "at": "2026-12-06T13:35:20Z",
       "where": "local",
-      "commit": "393d6e3c2717e1086c5c86f6bebfbb5e8957b447",
-      "status": "failed",
-      "exit_code": 127,
-      "passed": null,
-      "failed": null,
-      "skipped": null,
-      "duration_s": 13.8,
-      "log": "markdownlint-cli2 v0.18.1 (markdownlint v0.38.0)\nFinding: CHANGELOG.md\nLinting: 1 file(s)\nSummary: 0 error(s)\n/bin/sh: 1: aspell: not found",
-      "note": "command not found"
-    },
-    "typecheck": {
-      "required": true,
-      "at": "2026-12-06T13:14:00Z",
-      "where": "local",
-      "commit": "393d6e3c2717e1086c5c86f6bebfbb5e8957b447",
+      "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
       "status": "passed",
       "exit_code": 0,
       "passed": null,
       "failed": null,
       "skipped": null,
-      "duration_s": 0.6,
+      "duration_s": 2.9,
+      "log": "markdownlint-cli2 v0.18.1 (markdownlint v0.38.0)\nFinding: CHANGELOG.md\nLinting: 1 file(s)\nSummary: 0 error(s)"
+    },
+    "typecheck": {
+      "required": true,
+      "at": "2026-12-06T13:35:23Z",
+      "where": "local",
+      "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
+      "status": "passed",
+      "exit_code": 0,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "duration_s": 0.2,
       "log": ""
     },
     "standards": {
       "required": true,
-      "at": "2026-12-06T13:14:01Z",
+      "at": "2026-12-06T13:35:23Z",
       "where": "local",
-      "commit": "393d6e3c2717e1086c5c86f6bebfbb5e8957b447",
+      "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
       "status": "failed",
       "exit_code": 1,
       "passed": null,
       "failed": null,
       "skipped": null,
-      "duration_s": 0.2,
+      "duration_s": 0.1,
       "log": "build/editors/apps/pdfeditor/main/app/view/ConvertTab.js:23  raw-hex  #fff\nbuild/editors/apps/pdfeditor/main/app/view/ConvertTab.js:25  raw-hex  #2b579a\nbuild/editors/apps/pdfeditor/main/app/view/ConvertTab.js:26  raw-hex  #7a4fbf\nbuild/editors/apps/pdfeditor/main/app/view/ConvertTab.js:27  raw-hex  #fff\nbuild/editors/apps/pdfeditor/main/app/view/ConvertTab.js:28  raw-hex  #5c6b7a\nbuild/editors/apps/pdfeditor/main/app/view/ConvertTab.js:29  raw-hex  #d9541e\nbuild/editors/apps/pdfeditor/main/app/view/ConvertTab.js:30  raw-hex  #2e8b57\nbuild/editors/apps/pdfeditor/main/app/view/ConvertTab.js:31  raw-hex  #69707a\nbuild/editors/apps/pdfeditor/main/app/view/ConvertTab.js:35  raw-hex  #444\n\n12 standards violation(s). See documentation/standards.md."
     },
     "deps_audit": {
       "required": true,
-      "at": "2026-12-06T13:14:01Z",
+      "at": "2026-12-06T13:35:23Z",
       "where": "local",
-      "commit": "393d6e3c2717e1086c5c86f6bebfbb5e8957b447",
+      "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
       "status": "passed",
       "exit_code": 0,
       "passed": null,
@@ -167,9 +170,9 @@
     },
     "secret_scan": {
       "required": true,
-      "at": "2026-12-06T13:14:01Z",
+      "at": "2026-12-06T13:35:23Z",
       "where": "local",
-      "commit": "393d6e3c2717e1086c5c86f6bebfbb5e8957b447",
+      "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
       "status": "passed",
       "passed": null,
       "failed": null,
@@ -177,14 +180,14 @@
       "findings": 0,
       "allowed": 0,
       "files": 67,
-      "duration_s": 0.3,
+      "duration_s": 0.2,
       "log": "67 file(s) scanned, 0 finding(s), 0 allowed"
     }
   },
   "gate": {
     "passed": false,
-    "at": "2026-12-06T13:14:02Z",
-    "commit": "393d6e3c2717e1086c5c86f6bebfbb5e8957b447",
+    "at": "2026-12-06T13:35:23Z",
+    "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
     "where": "local",
     "dirty": false,
     "required": [
@@ -200,7 +203,6 @@
     ],
     "failed": [
       "e2e",
-      "lint",
       "standards"
     ],
     "missing": []
