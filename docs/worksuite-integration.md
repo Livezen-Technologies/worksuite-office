@@ -1,7 +1,6 @@
 # WorkSuite integration
 
-How WorkSuite Office fits the WorkSuite integration standard: the shared layout (WorkSuite UI 0.3.0, which replaces
-`@worksuite/admin-shell`),
+How WorkSuite Office fits the WorkSuite integration standard: the shared admin layout (`@worksuite/admin-shell`),
 sign-in through WorkSuite OneAuth, APIs behind WorkSuite API Manager, and links to the other apps. This page records
 what is in place and what is still missing. Native code lives in the `desktop-apps` submodule
 (Livezen-Technologies/worksuite-office-desktop-apps). A change there ships through a pin bump in this repository,
@@ -17,36 +16,42 @@ with a version, changelog and release notes (see `CLAUDE.md`).
 - **No server and no public HTTP API.** WorkSuite Office calls other WorkSuite services (OneAuth, WorkSuite
   Drive). It does not serve requests itself.
 
-## A. Shared layout and icons (WorkSuite UI 0.3.0)
+## A. Shared shell and icons (`@worksuite/admin-shell`)
 
-Owner decision 2026-12-06: every WorkSuite app uses **WorkSuite UI** as its one UI kit (global introduction:
-https://github.com/Livezen-Technologies/Worksuite-UI/blob/main/INTRODUCTION.md). `@worksuite/admin-shell` is retired;
-the earlier advice on this page to copy its static build into the start page, and not to use WorkSuite UI's elements,
-no longer applies.
+Every WorkSuite web app uses the WorkSuite admin layout, `@worksuite/admin-shell` (Worksuite-Admin-Shell, newest
+release 0.1.11): the dark top bar with the worksuite wordmark, a badge and a product tag, the "Go to a screen…"
+search, the app launcher, the theme button and the user menu, and the labelled icon rail with its section menu and
+phone drawer. WorkSuite Domain and WorkSuite Accounting show how a page without React draws it.
 
 | Item | Value |
 |------|-------|
-| Launcher id | `office` (customer app) |
-| Badge and product tag | `Console` and `OFFICE` |
-| Kit route | `@worksuite/alpinejs` elements (`<ws-app-header>`, `<ws-app-sidebar>`, `<ws-app-launcher>`) on the start page |
-| Kit packages | WorkSuite UI 0.3.0 release tarballs, vendored in `vendor/worksuite-ui/` (see its README) |
-| Billing card | none: WorkSuite Office has no plan or subscription API |
+| Launcher id | `office` (group "Customer apps") |
+| Launcher icon | `LAUNCHER_ICONS.office` in `@worksuite/admin-shell` (`src/launcherIcons.ts`, colour `#0369a1`) |
+| Badge and product tag | `Console` and `OFFICE` (a customer app) |
 | Operating system app icon | the Ring icon in `branding/icon` |
 
 **Status:**
 
 - This repository has no web page of its own. It builds the installers from submodules, so there is nothing here
-  to draw the layout on. The kit tarballs are vendored here so the start page work has one pinned source.
-- The **start page** (`desktop-apps/common/loginpage`) is the only web page, in an embedded Chromium view. Moving it to
-  WorkSuite UI 0.3.0 (roadmap `OFF-UI-01`): copy `worksuite-ui.iife.js`, `worksuite-ui.css` and
-  `worksuite-theme-init.js` from `vendor/worksuite-ui/worksuite-alpinejs-0.3.0.tgz` (`package/dist/`), draw the header
-  and sidebar with the elements (rail entries Home, WorkSuite Drive, On this computer, Templates; Settings and Help at
-  the foot), keep the WorkSuite sign-in as it is, and give the launcher the customer fallback list (SMTP, Mail, Domain,
-  IoT, AI Studio) because the start page keeps no server-side OneAuth token for WorkSuite Account's `me/apps`. Add
-  Playwright + axe tests (light, dark, right-to-left; phone, tablet, desktop). **Not done yet:** this work belongs in
-  worksuite-office-desktop-apps and ships through a pin bump here, with a version, changelog and release notes.
-- The native window chrome (title bar, tabs, menus) is drawn by Qt or Cocoa. It cannot host a web layout
-  (roadmap `OFF-UI-03`); the branding is aligned instead (9.3.8).
+  to draw the shell on.
+- The native window chrome (title bar, tabs, menus) is drawn by Qt or Cocoa. It cannot host a web layout. This is
+  a known gap. The branding is aligned instead: the WorkSuite name, the WorkSuite app icon, and WorkSuite links in
+  place of the vendor's (9.3.8).
+- The **start page** (`desktop-apps/common/loginpage`) is a web page in an embedded Chromium view, so it can use
+  the shell's static build. Copy `static/icons.svg`, `static/logo-light.png`, `static/shell.js`,
+  `static/theme-init.js` and `shell.css` from an admin-shell release into the start page with a `VERSION` file,
+  draw the frame with the same classes and `data-ws-*` attributes as WorkSuite Domain's `app/Views/layouts/app.php`
+  and WorkSuite Accounting's `app/Views/layouts/shell.php` (badge `Console`, tag `OFFICE`, launcher `selfId`
+  `office`), and compile those classes with Tailwind v4 (`@source` on the start page and `shell.js`). The rail
+  entries: Home (Recent), WorkSuite Drive, On this computer, Templates, Settings. The user menu shows the signed-in
+  WorkSuite account. **Not done yet:** this work belongs in worksuite-office-desktop-apps and ships through a pin
+  bump here, with a version, changelog and release notes.
+- Do not use WorkSuite UI's `<ws-app-header>` / `<ws-app-sidebar>` or its `worksuite-ui` bundle for this. That is
+  not the WorkSuite look.
+  **Owner-approved exception to the global UI-kit rule §1 (owner, 2026-12-06):** the start page does not get the
+  WorkSuite UI frame.
+- The launcher feed has no `office` tile yet in admin-shell's fallback list (`FALLBACK_APPS` / `EXTRA_APPS`), so
+  other apps only show WorkSuite Office when OneAuth's launcher registry lists it.
 - The editors keep the Euro-Office editor toolbar. Inside a desktop window that toolbar is the document UI,
   not a page header, so it stays.
 

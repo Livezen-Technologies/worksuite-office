@@ -10,8 +10,8 @@ Read it first. This file only adds what is specific to this app.
   This repository builds the installers from pinned submodules; native code is in `desktop-apps`
   (Livezen-Technologies/worksuite-office-desktop-apps).
 - **Stack:** Qt/C++ and Cocoa windows, an embedded Chromium start page (`desktop-apps/common/loginpage`), the
-  Euro-Office editors (`web-apps`, `sdkjs`) patched at build time by `build/`. Kit route: `@worksuite/alpinejs`
-  elements on the start page (not done yet, roadmap `OFF-UI-01`).
+  Euro-Office editors (`web-apps`, `sdkjs`) patched at build time by `build/`. No WorkSuite UI frame: see the
+  start-page exception below.
 - **WorkSuite UI version:** 0.3.0 (vendored in `vendor/worksuite-ui/`)
 - **Area badge:** Console   **Settings page:** the start page's Settings   **Billing card source:** none (no plan or
   subscription API)
@@ -24,5 +24,7 @@ Read it first. This file only adds what is specific to this app.
   deps_audit, secret_scan). e2e fails until the start page has tests (in desktop-apps).
 - **Run locally:** see `build/README.md` (Docker bake on Linux, `build/windows/build.ps1` on Windows)
 - **Deploy:** from `main`, through the Build and Publish workflows, after a passed gate
-- **App-specific rules:** versions follow `CLAUDE.md` (patch on the same upstream base; a new upstream base takes that
+- **App-specific rules:** **owner-approved exception to the global UI-kit rule §1 (owner, 2026-12-06):** the start page
+  (`desktop-apps/common/loginpage`) does not get the WorkSuite UI frame; `docs/worksuite-integration.md` § A keeps its
+  rule not to use WorkSuite UI's elements or bundle there. Versions follow `CLAUDE.md` (patch on the same upstream base; a new upstream base takes that
   release's version), so releases here are patch bumps, not minor ones.
