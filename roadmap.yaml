@@ -6,7 +6,8 @@ items:
     area: Platform
     priority: P1
     target: 9.3.10
-    status: testing
+    status: released
+    released_in: 9.3.10
     notes: "wsrel 1.1.0 with the office changelog style and build/set-version.sh as bump command; WorkSuite UI 0.3.0 tarballs vendored in vendor/worksuite-ui/."
   - id: OFF-UI-01
     title: "Start page on WorkSuite UI 0.3.0"

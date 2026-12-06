@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "app": "worksuite-office",
+  "version": "9.3.10",
+  "build": 1,
+  "date": "2026-12-06",
+  "commit": null,
+  "previous": "9.3.9",
+  "changes": [
+    {
+      "type": "changed",
+      "summary": "Adopted the WorkSuite release standard: a release configuration with a test gate, a roadmap and an introduction for contributors",
+      "prs": [],
+      "commits": [],
+      "area": "WorkSuite"
+    },
+    {
+      "type": "changed",
+      "summary": "Added the WorkSuite UI 0.3.0 packages, ready for the start page",
+      "prs": [],
+      "commits": [],
+      "area": "WorkSuite"
+    }
+  ],
+  "roadmap": [
+    "OFF-REL-01"
+  ],
+  "commits": [
+    {
+      "sha": "85b1ee8c1f24f5df7ca611318a3beae5abb71b4f",
+      "subject": "WorkSuite UI 0.3.0 rollout: release standard, vendored kit, roadmap and gate"
+    },
+    {
+      "sha": "dbcc635a83006162994e89f9a85cadfc9fc889b1",
+      "subject": "Merge main into the WorkSuite document engine branding branch"
+    },
+    {
+      "sha": "8b408f8cd0e7755524324b2946089b1df6ec0da4",
+      "subject": "Merge pull request #186 from Livezen-Technologies/claude/great-volta-bsfd70"
+    },
+    {
+      "sha": "0d972108e97410205061b746137c57ef1b89487c",
+      "subject": "Point the integration notes at the WorkSuite admin shell"
+    },
+    {
+      "sha": "323c7cd8d9a426eb74624212331ffaa4f4a260eb",
+      "subject": "Document the WorkSuite integration status (shell, OneAuth, API Manager)"
+    },
+    {
+      "sha": "4a9eae1b4b97156c8daad227bf3c1e39d1b3fc9d",
+      "subject": "Merge pull request #171 from Livezen-Technologies/docs/worksuitecloud-link"
+    },
+    {
+      "sha": "3379b3b9dca2929b604f5957549bede316ef1452",
+      "subject": "README: link to the WorkSuite Office page on worksuitecloud.com"
+    }
+  ],
+  "checks": {},
+  "gate": null,
+  "deployments": []
+}
