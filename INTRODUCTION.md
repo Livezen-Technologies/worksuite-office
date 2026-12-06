@@ -12,7 +12,7 @@ Read it first. This file only adds what is specific to this app.
 - **Stack:** Qt/C++ and Cocoa windows, an embedded Chromium start page (`desktop-apps/common/loginpage`), the
   Euro-Office editors (`web-apps`, `sdkjs`) patched at build time by `build/`. No WorkSuite UI frame: see the
   start-page exception below.
-- **WorkSuite UI version:** 0.3.0 (vendored in `vendor/worksuite-ui/`)
+- **WorkSuite UI version:** none, owner exception (nothing in this repository uses the kit)
 - **Area badge:** Console   **Settings page:** the start page's Settings   **Billing card source:** none (no plan or
   subscription API)
 - **Sign-in:** WorkSuite OneAuth in the browser, through WorkSuite Desktop or the WorkSuite OS credentials broker; no
@@ -21,7 +21,7 @@ Read it first. This file only adds what is specific to this app.
   `CHANGELOG.md` (the office style: `## <version>`, `### New features` / `Improvements` / `Fixes`),
   `build/release-notes/<version>.md`, `roadmap.yaml` → `docs/roadmap.md`, `releases/<version>.json`
 - **Test gate:** `node tools/wsrel/wsrel.mjs gate` (checks: unit, integration, e2e, build, lint, typecheck, standards,
-  deps_audit, secret_scan). e2e fails until the start page has tests (in desktop-apps).
+  deps_audit, secret_scan). e2e fails: there is no web UI here to test (start page: owner exception).
 - **Run locally:** see `build/README.md` (Docker bake on Linux, `build/windows/build.ps1` on Windows)
 - **Deploy:** from `main`, through the Build and Publish workflows, after a passed gate
 - **App-specific rules:** **owner-approved exception to the global UI-kit rule §1 (owner, 2026-12-06):** the start page

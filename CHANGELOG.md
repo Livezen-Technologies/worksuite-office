@@ -8,7 +8,6 @@
 
 * Adopted the WorkSuite release standard: a release configuration with a test
   gate, a roadmap and an introduction for contributors
-* Added the WorkSuite UI 0.3.0 packages, ready for the start page
 
 ## 9.3.9
 

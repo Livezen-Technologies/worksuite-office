@@ -1,5 +1,7 @@
 # WorkSuite Office roadmap. docs/roadmap.md is generated from this file: node tools/wsrel/wsrel.mjs roadmap render
 # Versions follow CLAUDE.md: patch versions on the same Euro-Office base; a new upstream base takes that release's version.
+# OFF-UI-01 (start page on WorkSuite UI) and OFF-UI-02 (billing card on the start page) were removed: owner-approved
+# exception to the global UI-kit rule §1 (owner, 2026-12-06), the start page keeps no WorkSuite UI frame.
 items:
   - id: OFF-REL-01
     title: "WorkSuite release standard: release config, roadmap, test gate, introduction"
@@ -8,21 +10,7 @@ items:
     target: 9.3.10
     status: released
     released_in: 9.3.10
-    notes: "wsrel 1.1.0 with the office changelog style and build/set-version.sh as bump command; WorkSuite UI 0.3.0 tarballs vendored in vendor/worksuite-ui/."
-  - id: OFF-UI-01
-    title: "Start page on WorkSuite UI 0.3.0"
-    area: Start page (desktop-apps/common/loginpage)
-    priority: P1
-    target: unscheduled
-    status: planned
-    notes: "The only web page in WorkSuite Office. Frame from @worksuite/alpinejs (ws-app-header, ws-app-sidebar, launcher; Settings and Help at the foot), customer launcher fallback, OneAuth sign-in unchanged, Playwright + axe tests. Work happens in worksuite-office-desktop-apps and ships here through a pin bump."
-  - id: OFF-UI-02
-    title: "Billing card on the start page"
-    area: Start page
-    priority: P2
-    target: unscheduled
-    status: planned
-    notes: "Needs an existing plan or subscription API for WorkSuite Office; none today, so no card."
+    notes: "wsrel 1.1.0 with the office changelog style and build/set-version.sh as bump command."
   - id: OFF-UI-03
     title: "Native window chrome in WorkSuite look"
     area: Desktop (Qt / Cocoa)

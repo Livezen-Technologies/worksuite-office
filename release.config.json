@@ -36,7 +36,7 @@
     "e2e": {
       "cmd": "test -f desktop-apps/common/loginpage/tests/e2e/playwright.config.mjs && npx -y playwright@1.56.1 test -c desktop-apps/common/loginpage/tests/e2e/playwright.config.mjs",
       "required": true,
-      "description": "Playwright + axe on the start page (desktop-apps/common/loginpage). The start page lives in the desktop-apps submodule and has no tests yet, so this fails until that repository adds them (roadmap OFF-UI-01)."
+      "description": "Playwright + axe on the start page (desktop-apps/common/loginpage). This repository has no web UI of its own, and the start page keeps no WorkSuite UI frame (owner-approved exception to the global UI-kit rule §1, owner, 2026-12-06); it has no tests, so this check fails."
     },
     "build": {
       "cmd": "for f in build/*.sh build/linux/*.sh; do bash -n \"$f\" || exit 1; done && python3 -m py_compile build/*.py build/tests/*.py && node --check build/publish-release.mjs",
