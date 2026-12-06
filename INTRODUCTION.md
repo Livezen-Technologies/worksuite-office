@@ -1,0 +1,28 @@
+# WorkSuite Office: introduction
+
+This app follows the **WorkSuite global introduction**:
+https://github.com/Livezen-Technologies/Worksuite-UI/blob/main/INTRODUCTION.md
+(UI kit, theme, layout, billing card, components, OneAuth, language, accessibility, versioning, test gate).
+Read it first. This file only adds what is specific to this app.
+
+- **What it is:** the WorkSuite desktop office suite for Windows, Linux and macOS (documents, spreadsheets,
+  presentations, PDF, diagrams), based on Euro-Office / ONLYOFFICE Desktop Editors (AGPL v3). Used by customers.
+  This repository builds the installers from pinned submodules; native code is in `desktop-apps`
+  (Livezen-Technologies/worksuite-office-desktop-apps).
+- **Stack:** Qt/C++ and Cocoa windows, an embedded Chromium start page (`desktop-apps/common/loginpage`), the
+  Euro-Office editors (`web-apps`, `sdkjs`) patched at build time by `build/`. Kit route: `@worksuite/alpinejs`
+  elements on the start page (not done yet, roadmap `OFF-UI-01`).
+- **WorkSuite UI version:** 0.3.0 (vendored in `vendor/worksuite-ui/`)
+- **Area badge:** Console   **Settings page:** the start page's Settings   **Billing card source:** none (no plan or
+  subscription API)
+- **Sign-in:** WorkSuite OneAuth in the browser, through WorkSuite Desktop or the WorkSuite OS credentials broker; no
+  password form of its own (`docs/worksuite-integration.md` § B)
+- **Version / changelog / roadmap:** `VERSION.txt` (set with `build/set-version.sh`, which `wsrel bump` runs),
+  `CHANGELOG.md` (the office style: `## <version>`, `### New features` / `Improvements` / `Fixes`),
+  `build/release-notes/<version>.md`, `roadmap.yaml` → `docs/roadmap.md`, `releases/<version>.json`
+- **Test gate:** `node tools/wsrel/wsrel.mjs gate` (checks: unit, integration, e2e, build, lint, typecheck, standards,
+  deps_audit, secret_scan). e2e fails until the start page has tests (in desktop-apps).
+- **Run locally:** see `build/README.md` (Docker bake on Linux, `build/windows/build.ps1` on Windows)
+- **Deploy:** from `main`, through the Build and Publish workflows, after a passed gate
+- **App-specific rules:** versions follow `CLAUDE.md` (patch on the same upstream base; a new upstream base takes that
+  release's version), so releases here are patch bumps, not minor ones.

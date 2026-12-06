@@ -1,0 +1,74 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Livezen-Technologies/worksuite-devstack/main/packages/wsrel/schema/release-config.schema.json",
+  "app": "worksuite-office",
+  "name": "WorkSuite Office",
+  "repository": "https://github.com/Livezen-Technologies/worksuite-office",
+  "versionSource": {
+    "file": "VERSION.txt"
+  },
+  "alsoVersionFiles": [],
+  "bumpCommand": "build/set-version.sh {version}",
+  "changelog": {
+    "file": "CHANGELOG.md",
+    "style": "office",
+    "strictSince": "9.3.2",
+    "groups": { "document editor": "changed", "spreadsheet editor": "changed", "presentation editor": "changed", "all editors": "changed", "no public release": null }
+  },
+  "roadmap": {
+    "file": "roadmap.yaml",
+    "render": "docs/roadmap.md"
+  },
+  "build": {
+    "numberFrom": "counter",
+    "offset": 0
+  },
+  "checks": {
+    "unit": {
+      "cmd": "python3 -m unittest discover -s build/tests -v",
+      "required": true,
+      "description": "Engine branding regression tests (build/tests)."
+    },
+    "integration": {
+      "cmd": "build/check-version.sh",
+      "required": true,
+      "description": "Version, changelog section and Update Center release notes agree across workflows, bake files, the Windows script and the build README."
+    },
+    "e2e": {
+      "cmd": "test -f desktop-apps/common/loginpage/tests/e2e/playwright.config.mjs && npx -y playwright@1.56.1 test -c desktop-apps/common/loginpage/tests/e2e/playwright.config.mjs",
+      "required": true,
+      "description": "Playwright + axe on the start page (desktop-apps/common/loginpage). The start page lives in the desktop-apps submodule and has no tests yet, so this fails until that repository adds them (roadmap OFF-UI-01)."
+    },
+    "build": {
+      "cmd": "for f in build/*.sh build/linux/*.sh; do bash -n \"$f\" || exit 1; done && python3 -m py_compile build/*.py build/tests/*.py && node --check build/publish-release.mjs",
+      "required": true,
+      "description": "Build scripts parse. The installers themselves are built by the Build workflows (Qt/C++, hours, Windows/Linux/macOS runners)."
+    },
+    "lint": {
+      "cmd": "npx -y markdownlint-cli2@0.18.1 CHANGELOG.md && unknown=\"$(aspell --lang=en --encoding=utf-8 --personal=./.aspell.en.pws list < CHANGELOG.md)\" && test -z \"$unknown\"",
+      "required": true,
+      "description": "The Check workflow's markdownlint and spellchecker on CHANGELOG.md."
+    },
+    "typecheck": {
+      "cmd": "python3 -m py_compile build/*.py && node --check build/publish-release.mjs",
+      "required": true,
+      "description": "No typed sources in this repository (C++ and TypeScript are in submodules); the build scripts compile."
+    },
+    "standards": {
+      "cmd": "node scripts/check-standards.mjs build",
+      "required": true,
+      "description": "WorkSuite standards on this repository's own sources (build/: patch scripts and editor overrides)."
+    },
+    "deps_audit": {
+      "cmd": "echo 'no package manifest in this repository (dependencies are the pinned submodules)'",
+      "required": true,
+      "description": "This repository has no package.json, composer.json or Cargo.toml; nothing to audit here."
+    },
+    "secret_scan": {
+      "builtin": true,
+      "required": true
+    }
+  },
+  "environments": [
+    "production"
+  ]
+}
