@@ -1,0 +1,906 @@
+{
+  "schemaVersion": 1,
+  "app": "worksuite-office",
+  "version": "9.3.9",
+  "build": null,
+  "date": "2026-11-15",
+  "commit": "f15b9166ddda844a260a3bb34dd0b94d50818848",
+  "previous": "9.3.8",
+  "changes": [
+    {
+      "type": "fixed",
+      "summary": "Applied the WorkSuite Office name to desktop and online editor titles, translated messages, themes and logo fallbacks",
+      "prs": [],
+      "commits": [],
+      "area": "WorkSuite"
+    },
+    {
+      "type": "fixed",
+      "summary": "Named the engine, SDK and document server consistently in their build metadata",
+      "prs": [],
+      "commits": [],
+      "area": "WorkSuite"
+    }
+  ],
+  "roadmap": [],
+  "commits": [
+    {
+      "sha": "f15b9166ddda844a260a3bb34dd0b94d50818848",
+      "subject": "Brand WorkSuite Office UI and define document engine component names"
+    },
+    {
+      "sha": "4a0c36d212b6085cc463fb0100781ee039a439e2",
+      "subject": "Merge pull request #63 from Livezen-Technologies/codex/remove-vendor-about-links"
+    },
+    {
+      "sha": "b49b46984722fc17c6dd5085d7eb62c22b7cabd9",
+      "subject": "Remove vendor About details and links from packaged apps"
+    },
+    {
+      "sha": "f6a0ec97483222e68b996065e065b8fecfcd3803",
+      "subject": "Sign in through the WorkSuite OS credentials broker (9.3.7) (#18)"
+    },
+    {
+      "sha": "529a14f7cdc7def9c5c53e474df2653e41858a56",
+      "subject": "Merge pull request #17 from Livezen-Technologies/claude/eloquent-hawking-6646fw"
+    },
+    {
+      "sha": "763884c881dc2bea26c8aac5c30b49a664bb75fd",
+      "subject": "WorkSuite Office 9.3.6: Drive files out of \"On this computer\"; one scroll"
+    },
+    {
+      "sha": "dd39a0ae5f88015e0f8ad6b4714f91332e2b4535",
+      "subject": "Merge pull request #16 from Livezen-Technologies/claude/eloquent-hawking-6646fw"
+    },
+    {
+      "sha": "2780833eb02d384406074b15f2f55e7a3c752747",
+      "subject": "WorkSuite Office 9.3.5: sign-in finishes by itself; Drive header controls"
+    },
+    {
+      "sha": "ed5bd5deb0afc89ae42b14bb4477880c1a1cbe21",
+      "subject": "Merge pull request #15 from Livezen-Technologies/claude/office-signin-code"
+    },
+    {
+      "sha": "2573d91092731e88db336bbaa3813aa0f10aeb2e",
+      "subject": "WorkSuite Office 9.3.4: paste the sign-in code; Continue as as an account card"
+    },
+    {
+      "sha": "71dbf4c9cb5e453a75594cda8b379f1e622d5997",
+      "subject": "Merge pull request #11 from Livezen-Technologies/claude/busy-davinci-hdj1we"
+    },
+    {
+      "sha": "d63af3742841cd61a9a4b92dd716a473c0b7246c",
+      "subject": "Merge main: the version in VERSION.txt only (Windows build fix), at 9.3.3"
+    },
+    {
+      "sha": "0ae853d3eaf7e27ff5fdc180ea174c8a96f2435e",
+      "subject": "desktop-apps: the merged sign-in fixes (669c254, worksuite-office-desktop-apps#3)"
+    },
+    {
+      "sha": "93a6301bb1e2b3b1ff2c959a6fdcd24cbfdd1f5f",
+      "subject": "desktop-apps: the WorkSuite sign-in, readable in every theme and never a silent spinner (394b28a)"
+    },
+    {
+      "sha": "f1d9f54ed878d6b5283573a82da224198df2cae9",
+      "subject": "Windows build: drop the top-level VERSION file, keep the version in VERSION.txt"
+    },
+    {
+      "sha": "9279ceb56fa6448a84c69dc0fc591895bf4cb1fb",
+      "subject": "VERSION.txt to 9.3.2, and kept with VERSION by set-version.sh and check-version.sh"
+    },
+    {
+      "sha": "65acc1477ea162f42bfeab3f5685e5eacd16b258",
+      "subject": "WorkSuite Office 9.3.3: a Convert tab in the PDF Editor, and Feedback & Support opens worksuitecloud.com"
+    },
+    {
+      "sha": "a0fc009f65ea21cdd16a07a8bca9ba2ad8097506",
+      "subject": "Merge pull request #10 from Livezen-Technologies/claude/busy-davinci-hdj1we"
+    },
+    {
+      "sha": "2b5c1f86e7de9797e7c225afb856380822ab14d8",
+      "subject": "WorkSuite Office 9.3.2: changelog, and the version kept in one place"
+    },
+    {
+      "sha": "b830f86b275cb7a9d13939bd853c5690f0a4cea3",
+      "subject": "Merge pull request #9 from Livezen-Technologies/claude/busy-davinci-hdj1we"
+    },
+    {
+      "sha": "6d8a05b45e271cb23aed50b42969e88d6c86c6fd",
+      "subject": "Publish to the WorkSuite Update Center from GitHub Actions"
+    },
+    {
+      "sha": "df3661a5312d03fee0a138815bfa7d6aaa583dae",
+      "subject": "Merge pull request #8 from Livezen-Technologies/claude/busy-davinci-hdj1we"
+    },
+    {
+      "sha": "d2c9b10b8a659213a9ffc289f8e7e8bd0e527deb",
+      "subject": "desktop-apps: pin the merged commit on its main (890a992)"
+    },
+    {
+      "sha": "4b13c6f35f73178b9d672941a5d648ef7c3b48d4",
+      "subject": "desktop-apps: WorkSuite in the home screen sidebar (6c7a044)"
+    },
+    {
+      "sha": "6b992860e32294115b00cb6fd2b6401880af0758",
+      "subject": "Merge pull request #7 from Livezen-Technologies/claude/busy-davinci-hdj1we"
+    },
+    {
+      "sha": "d3146f4d5ddc37dfc0831b4f509d2f855bcb471b",
+      "subject": "desktop-apps: pin the merged commit on its main (6b6fe3e)"
+    },
+    {
+      "sha": "56f4821b2cf3db44971e66342496322a8f7317a9",
+      "subject": "macOS builds: Sparkle updates from the WorkSuite Update Center"
+    },
+    {
+      "sha": "a5580df473eda7df227dfd95e2f99a746188ee11",
+      "subject": "desktop-apps: MSI link, \"Continue as\" via WorkSuite Desktop, document pictures"
+    },
+    {
+      "sha": "186f662a71538515905e780fb3cefe59916a5b47",
+      "subject": "WorkSuite Office: sign in with WorkSuite and Drive on the home screen (#6)"
+    },
+    {
+      "sha": "46840bf77f445144232636f1a17aee1a31e36a15",
+      "subject": "About branding, editor menu clean-up and the new app icon"
+    },
+    {
+      "sha": "7d7e68dd4b2ebdc0f817ba44c7ccb4340d0481ee",
+      "subject": "Windows build: run the third-party builder under the Python that has aqt; keep built libraries between runs"
+    },
+    {
+      "sha": "d6ca416ec18ebf1867207f6f41818dc3abf25903",
+      "subject": "Remove the Windows probe now that OpenSSL builds"
+    },
+    {
+      "sha": "fa6415a12b8ce7a5744e58455560978d7bc1fc6f",
+      "subject": "Windows build: also drop CMake's RC before configuring OpenSSL"
+    },
+    {
+      "sha": "179d75f6d9894f30e8ac8ef7c889169290f3d469",
+      "subject": "Ship the WorkSuite Drive cloud provider in the Windows and Linux payload"
+    },
+    {
+      "sha": "be3fedcbce11a1641ea7497bb948fd862ac6aba8",
+      "subject": "Probe: print nmake's dependency evaluation"
+    },
+    {
+      "sha": "884f563e6d2ccdaf318a81148a6b78b103262954",
+      "subject": "Windows build: drop CMake's CC/CXX before configuring OpenSSL"
+    },
+    {
+      "sha": "e2b0de15523a7aafb17e1886c0d184690f803a08",
+      "subject": "Probe: run the real Windows script up to OpenSSL with diagnostics"
+    },
+    {
+      "sha": "fa53dc9a61bbaf310f0268b3e2e8298643a68cca",
+      "subject": "Windows build: build OpenSSL without makedepend"
+    },
+    {
+      "sha": "56d5cc51b879ba84b59ed6fe4f7f5fb1d8fbf695",
+      "subject": "Windows build: keep Cygwin off PATH while OpenSSL builds; choose which desktop job to run"
+    },
+    {
+      "sha": "462ed51cb3f38587f4a7d754d738aecde318f82b",
+      "subject": "Build: repair the V8 depot_tools patch step that no longer applies"
+    },
+    {
+      "sha": "1f7721b640fb70c0cde55b429f6523186f7cbf19",
+      "subject": "Probe: reproduce the OpenSSL step with and without Cygwin on PATH"
+    },
+    {
+      "sha": "eba69753aafeacce34668dff62d2135b7623d857",
+      "subject": "Probe workflow: which Windows toolchain builds OpenSSL 1.1.1w"
+    },
+    {
+      "sha": "2ae20a5611789ef89a72769bf18c78f8196289dc",
+      "subject": "mac build: pin CMake 3.31 (third-party builds reject CMake 4)"
+    },
+    {
+      "sha": "cf89e4458d48df0ae2a495a4eae0e3dbba4355a5",
+      "subject": "macOS arm64 build workflow (ONLYOFFICE build_tools + rebranded Xcode project)"
+    },
+    {
+      "sha": "c9ae3482e1be9750009c6f96a511af5d132ffa30",
+      "subject": "desktop-apps: point at the WorkSuite Office fork"
+    },
+    {
+      "sha": "aea4712c881ce7d7c8a1821d874860885cae3525",
+      "subject": "WorkSuite Office: branding defaults, build workflow without upstream secrets, attribution"
+    },
+    {
+      "sha": "16d1a016bd93d907d72b51633ff5f795785acbdd",
+      "subject": "chore: merge prep: update submodules to current main"
+    },
+    {
+      "sha": "44d6a27881a19559e980de3fe25c4bd924d03de0",
+      "subject": "chore: update submodules"
+    },
+    {
+      "sha": "d482be8f4f8373947ba6bff381edaae7c4a41dff",
+      "subject": "chore: update submodules"
+    },
+    {
+      "sha": "58be83668e073fc68e060c701e4808b3fce2e2ac",
+      "subject": "chore: update submodules"
+    },
+    {
+      "sha": "99ea54e7a96caeebcdc0070fbbedeb6e904ee76e",
+      "subject": "chore: update submodules"
+    },
+    {
+      "sha": "eb89815c3ec82482aa75e500476a1eb49c189839",
+      "subject": "fix: broken newline"
+    },
+    {
+      "sha": "0ef884b133714fe9d0bd3058ca58eb39789f6d66",
+      "subject": "chore: update submodules"
+    },
+    {
+      "sha": "d2d8e554d3d8158cfb653867313fbd82a1bbc8a6",
+      "subject": "fix: add aqt installation to installdep step, update submodules"
+    },
+    {
+      "sha": "5a92433376fe42212e6e91fae1ff6f8d3c3990cd",
+      "subject": "chore: update submodules"
+    },
+    {
+      "sha": "104e7c3ac365356c8173163b041bc489cabdb48b",
+      "subject": "chore: update submodules"
+    },
+    {
+      "sha": "54d6863756e1c7341a044547b31f2cd29948a891",
+      "subject": "chore: update submodules"
+    },
+    {
+      "sha": "a357f8626f62adca955a53a7b8c1f0724c19d7a9",
+      "subject": "chore: update submodules, revert gitmodules back to main EO repo"
+    },
+    {
+      "sha": "a9ff6a4418a6b3309f245a73503d62ecad1028c6",
+      "subject": "fix: readd v8 to crosscompile, fix gn tools build process of v8"
+    },
+    {
+      "sha": "ef89b8f5149bfd5df3877feb25871d8df0e7e045",
+      "subject": "chore: try to build v8 on arm"
+    },
+    {
+      "sha": "33eb3b424712aa2c07e36b767d8b04d7a4c6ea30",
+      "subject": "fix: cross compilation bugs"
+    },
+    {
+      "sha": "28fe38351a3976e88eeb473fc8e39eec715963e1",
+      "subject": "feat: crosscompile v8, openssl for windows arm build"
+    },
+    {
+      "sha": "a78f6692a7ad6cdc5c7d49da02024cf22026a402",
+      "subject": "fix: another attempt to fix inno languages"
+    },
+    {
+      "sha": "fee3e10d636ea617e45263646b95fc23f12a4fe1",
+      "subject": "chore: update submodules, fix tag of inno languages"
+    },
+    {
+      "sha": "45727ac8994b59f9ba72cddfabb34aa11f4cbf0e",
+      "subject": "fix: attempt to fix version clash, update submodule"
+    },
+    {
+      "sha": "fbe2698042c6c5c902d8e9bde2957d94e9d9b024",
+      "subject": "fix: remove core-base also from workflow common build"
+    },
+    {
+      "sha": "124754af18f088d98834fb340412a1ba26fd3dd8",
+      "subject": "chore: update submodule, remove core-base from common build"
+    },
+    {
+      "sha": "40d04a12dc6f47aa7ee3e58c0526bc9b5f8f41ac",
+      "subject": "fix: ossl target for arm, arm desktop must be built on ubuntu 24"
+    },
+    {
+      "sha": "09f6b19ff6323e4cbae10d9fd9e0c3d7cbd9d0d9",
+      "subject": "fix: some bugs in workflow, remove v141 installation, no longer needed because of qt6 migration"
+    },
+    {
+      "sha": "dd4865f3e6dd4d8e4727ff5efbb9373e9405ec0e",
+      "subject": "fix: file export is buggy, use compressed files"
+    },
+    {
+      "sha": "290b94a09a6eed9dca8596446c6e5f02fac8d11d",
+      "subject": "chore: change subprojects to current qt6 migration"
+    },
+    {
+      "sha": "a682f5b7771fe5c37d6bde56643f4067bed957b0",
+      "subject": "fix: common pathes in workflow"
+    },
+    {
+      "sha": "a87b8e88ffbf0e34a1c51fd17d69c64be8eecdc4",
+      "subject": "fix: improve build process in linux -> fixes arm workflow bug"
+    },
+    {
+      "sha": "fb95313894b1e72ea656d0dee33b98f375191e28",
+      "subject": "feat: arm64 build worker test"
+    },
+    {
+      "sha": "da355f9eeac2b70bae92130a81f0c50d98ce471f",
+      "subject": "Merge pull request #37 from pplupo/update-qt6.11.1"
+    },
+    {
+      "sha": "7f9fc44f6b384e0a48c0229f1a86dcc2fe7b3bc6",
+      "subject": "chore: update submodules to current main branch in correct repos"
+    },
+    {
+      "sha": "9079e0f5753c3305819687af464fa50a8aa0f3a3",
+      "subject": "chore: drop orphaned third-party stage"
+    },
+    {
+      "sha": "2a52fa10fafe7846c982cd7ae351f9168be86c1b",
+      "subject": "Remove run_remote_build.sh and ignore build outputs"
+    },
+    {
+      "sha": "8c45bccf40a3d9f8c083cf9f03ed037acfb0645b",
+      "subject": "Delete run_remote_build.sh"
+    },
+    {
+      "sha": "aa2bf6ce7624e9a96ed531c79f5c302fb52c7b14",
+      "subject": "chore: remove third party builder, no longer needed with qt6"
+    },
+    {
+      "sha": "4b77ab66f2a9459aeb176281a13d8155370ff3ca",
+      "subject": "merge with main"
+    },
+    {
+      "sha": "69bef7394fdf285dc8d36cc497fb3c453cccd8cb",
+      "subject": "chore: update submodules to main branches for merge"
+    },
+    {
+      "sha": "5d77db8323ceb842d22d8b6ac20579ef53fef050",
+      "subject": "chore: smaller things in readmes"
+    },
+    {
+      "sha": "ac93dfcec54b4bea8c76ca24b214ab6efe43e2ba",
+      "subject": "chore: update main repo readme"
+    },
+    {
+      "sha": "b44c2048b9e12dfefcb037eed72845929abcb573",
+      "subject": "chore: add readme files"
+    },
+    {
+      "sha": "5e2a3c0e5986cf34feb2eb7a2aa33982e9fd470b",
+      "subject": "chore: update submodules"
+    },
+    {
+      "sha": "df611baf27c8fa78b1e54065ba456be55c04e588",
+      "subject": "chore: update submodules"
+    },
+    {
+      "sha": "c5df77c0b17d1f7678ce6761b688020f0300afc3",
+      "subject": "chore: windows build script cleanup"
+    },
+    {
+      "sha": "0e2fd145c9d31c9ae88963b9e81c76a8dd84b6e5",
+      "subject": "fix: allfontsgen did not create web AllFonts.js"
+    },
+    {
+      "sha": "ecd05a9b7c7b361d1e9192f6a285e8c3d6ff8773",
+      "subject": "fix: add missing manifest file to converter"
+    },
+    {
+      "sha": "8d02ab2f55441ad543591f7b2b6e5d36fa1916e0",
+      "subject": "chore: update submodules"
+    },
+    {
+      "sha": "abedaeab21b37fdf169d72b784edd5ae226c1543",
+      "subject": "chore: update submodules"
+    },
+    {
+      "sha": "011f069e851401fe7db729bd05be3a4db07a0ea8",
+      "subject": "fix: another attempt to fix caching"
+    },
+    {
+      "sha": "3b3574b8236c78f9f07fc0dc9a2458f5c0d8791d",
+      "subject": "chore: update submodules"
+    },
+    {
+      "sha": "0108ceba099cc190b372c29df06bf09ba7209350",
+      "subject": "chore: update submodules"
+    },
+    {
+      "sha": "4988a0b00e09fbd7838c5440f6bda79f9fd8932a",
+      "subject": "chore: update submodules"
+    },
+    {
+      "sha": "8e24fed7f44688a4b3c51fc7a68d6d77950906f4",
+      "subject": "chore:update submodules"
+    },
+    {
+      "sha": "c6cf1201193d2b24e3014f633f9138e495ac3841",
+      "subject": "fix: attempt to fix buildx ccache"
+    },
+    {
+      "sha": "bea34c1e049f9534d07071648f47b4ab4a5af88a",
+      "subject": "chore: update submodules"
+    },
+    {
+      "sha": "74e53f6650d671a51d371624363e34310f92b196",
+      "subject": "fix: set win32 flag in djvufile, remove global win32 flag"
+    },
+    {
+      "sha": "6f063dd395a0136b4c420f66143839cb17bdaf89",
+      "subject": "fix: add WIN32 flag to windows build"
+    },
+    {
+      "sha": "71e495067e57cdccbf754f825a384d32d4325c42",
+      "subject": "feat: add ccache to core-wasm build"
+    },
+    {
+      "sha": "6950622ee085ae0c34c58f15cb311f58f877e4ea",
+      "subject": "feat: ccache support for linux desktop build"
+    },
+    {
+      "sha": "604281ed5c98caa189ac020b1ebf03c1cb649d3b",
+      "subject": "fix: update sccache"
+    },
+    {
+      "sha": "b3677c8ee863c38bdacd7642bd59ecc164bdd402",
+      "subject": "chore: sccache + debug output for workflow"
+    },
+    {
+      "sha": "62bd08274a7f57b09b62ef2556de7b29838519a9",
+      "subject": "fix: add missing vc++ runtime for allfontsgen/allthemesgen"
+    },
+    {
+      "sha": "038a0754d9ad487e3f6bc78c66a8c3f819a2aead",
+      "subject": "fix: also accept islu as language pack for inno"
+    },
+    {
+      "sha": "71732990449d8a0f18b6e4b2f92389b3feb62b36",
+      "subject": "fix: another attempt to fix permission issue"
+    },
+    {
+      "sha": "96ca182e1912e48a4ac9802d42cb4077607c1505",
+      "subject": "fix: permission issue"
+    },
+    {
+      "sha": "49849284f6cf1eb0a1837bd72520e0bba0c5da27",
+      "subject": "fix: allgen-builder was not completely removed"
+    },
+    {
+      "sha": "45bc93bb16ed3b1421ddadceabca7c72e956f000",
+      "subject": "fix: let windows/linux build themes/fonts by themselves to speed up build process"
+    },
+    {
+      "sha": "6ceba251367306506789fd273780ce08a5ef6a5f",
+      "subject": "fix: include inofficial language packs into inno"
+    },
+    {
+      "sha": "6c927b815d5bedd327a85340c4ac53e2e2cdc630",
+      "subject": "fix: another attempt to fix inno"
+    },
+    {
+      "sha": "426b288dd6271f616aeab8c2fbc1131dab72922b",
+      "subject": "fix: linux package path, windows hyphen issue with inno"
+    },
+    {
+      "sha": "bcac1fdc1dabf5fdf81dfa0e9ff483c721f190b0",
+      "subject": "fix: inno package build"
+    },
+    {
+      "sha": "f76fae12abcead6281cf0470d0a1dacb52906149",
+      "subject": "feat: outsource windows build logic solely into build script"
+    },
+    {
+      "sha": "8f9b14176eb6e2d72bf890b9d536418c5d33a600",
+      "subject": "fix: completely remove advinst for now"
+    },
+    {
+      "sha": "d861b1fa2ca24b3d10d0171a1eed0d3232c9618e",
+      "subject": "fix: wrong path of windows desktop builds"
+    },
+    {
+      "sha": "c595c4114c46f05d2456e72b02bb5a27d228236d",
+      "subject": "fix: force overwrite desktopeditor files with common"
+    },
+    {
+      "sha": "d65182d39d78caee5a17709ac418da74bbd33ebc",
+      "subject": "fix: use inno version already installed"
+    },
+    {
+      "sha": "cc20ddc5f2fdff12871faeb322ab24c8f791c97e",
+      "subject": "fix: add missing git short sha"
+    },
+    {
+      "sha": "23f8fd5aaab77e664142d77fe987a89bfe5ada9f",
+      "subject": "fix: swap needs and build name"
+    },
+    {
+      "sha": "98dec18551ddfcf053b1c8dc5c27c4123b11faa1",
+      "subject": "fix/feat: add linux workflow, copy common in result in windows, remove advinst"
+    },
+    {
+      "sha": "ee5561df1edb5f151350451b32be6da5817565a7",
+      "subject": "feat: windows build add steps for packaging"
+    },
+    {
+      "sha": "d20a8dccc8aece8753050d09b11e5316dca7a383",
+      "subject": "fix: dummy command for scratch image"
+    },
+    {
+      "sha": "1a9bc38a48427d1d4c2dc67eda57d8c2cc8c2cb3",
+      "subject": "fix: attempt to fix image export"
+    },
+    {
+      "sha": "249ba73a4a7569c0d951d407e3cfaabfaf5334e5",
+      "subject": "chore: enable 3dparty caching"
+    },
+    {
+      "sha": "054e14d0f7a7093bd00bcb45414e44e27e0c87f5",
+      "subject": "fix: remove flaky cache"
+    },
+    {
+      "sha": "3715558a703a3cdb4b8b571ca545c5da91b4b1c1",
+      "subject": "chore: add debug step"
+    },
+    {
+      "sha": "bfa03384045969b20f8f0fe191b65e56abafc8c8",
+      "subject": "feat: github build workflow, first attempt for windows"
+    },
+    {
+      "sha": "d5a73c9f104412f145f38cd3d27880001d5f3bb9",
+      "subject": "chore: update submodule"
+    },
+    {
+      "sha": "cafadc1e9b72dbe4716c64ae465dd5d329c16f22",
+      "subject": "fix: use docker secret for Nextcloud user and password"
+    },
+    {
+      "sha": "d5d9c2bf8358a4951858ed24db6aa03ea9fae0ef",
+      "subject": "feat: powershell script for building windows part of desktopeditors"
+    },
+    {
+      "sha": "0236fdffa1ba5b2c93b771443937abc823d90e11",
+      "subject": "feat: separate common from linux build, update submodules"
+    },
+    {
+      "sha": "a5eede748a3d74c2de98a713f30b36eb95708e30",
+      "subject": "feat: MSVC desktop build"
+    },
+    {
+      "sha": "ce69ad8298c6bb400fec0be3bd561afe95581473",
+      "subject": "fix: secret leak in dockerfile"
+    },
+    {
+      "sha": "f4c794fb9df6fae676683d92a0caedb2d7c9f60f",
+      "subject": "chore: update core"
+    },
+    {
+      "sha": "f3701079b1919289b5cf5bc68ea71ad3442e7a6e",
+      "subject": "fix: desktop editors with new msvc build routine"
+    },
+    {
+      "sha": "d10b1840024c5dcc729c2b60875f29aa82202934",
+      "subject": "Build Environment Fixes:"
+    },
+    {
+      "sha": "67d6db2b5047f477bfab3744b0055c5e49067564",
+      "subject": "chore: update submodules for Qt 6 port"
+    },
+    {
+      "sha": "966753f0d0da936d19c43b6d9e3b06928c269157",
+      "subject": "chore: update subrepos"
+    },
+    {
+      "sha": "3776fe5f8cd9d3655235aea9ba7daac5b3528e56",
+      "subject": "chore: update submodules"
+    },
+    {
+      "sha": "1b0dea181a1be0deeab41b773478a93553834f6d",
+      "subject": "fix: default dir is just work dir"
+    },
+    {
+      "sha": "56034d24736dd8122f8901f739ccc054801ea8fc",
+      "subject": "fix: add build number"
+    },
+    {
+      "sha": "89d6277d508a55f42f350e9129e7d2af7e16f74d",
+      "subject": "fix: branding for packages"
+    },
+    {
+      "sha": "6450fc0c111c3117c0bcfa783e4e3bf4283618e1",
+      "subject": "feat: branding support"
+    },
+    {
+      "sha": "442902306e8cc11a41d4ac44d04038e1b3f8b61a",
+      "subject": "feat: package builds"
+    },
+    {
+      "sha": "c3af2176763da1fa3c246961419c01733fa058a3",
+      "subject": "Merge pull request #21 from Euro-Office/feat/ncprovider"
+    },
+    {
+      "sha": "674715ae5443fbd097debc3f5e453e5ee5a5ee0a",
+      "subject": "feat: nextcloud only support for now"
+    },
+    {
+      "sha": "dbdfd6912b2b512a2da2269664d84591d2a3e3d9",
+      "subject": "Change submodule URLs from SSH to HTTPS"
+    },
+    {
+      "sha": "45c9c02c6b8e77eb1307d21d9cdcc90998dcd7d4",
+      "subject": "fix: audio video insertion in presentation editor"
+    },
+    {
+      "sha": "8c6f6aa8ded08fa4e7ade0e7075252a6324f326d",
+      "subject": "feat: Create ATTRIBUTION"
+    },
+    {
+      "sha": "60717eec8132951def6e0bd8f413278058198395",
+      "subject": "fix: update core, fix bug due to change to 22.04"
+    },
+    {
+      "sha": "ee6fbc9a3f6d8fd8ebba2ee91159ffdbd8ab5ea4",
+      "subject": "chore: update submodules"
+    },
+    {
+      "sha": "66621251b9a9fbee04c0c5758abacbc55cf7d78f",
+      "subject": "fix: changed subrepos to ssh, updated desktop-sdk and desktop-apps submodules"
+    },
+    {
+      "sha": "77ba5fa7a857c8cac82af8d153ee1e44158ec2cd",
+      "subject": "fix: cleanup and readme"
+    },
+    {
+      "sha": "ccc397faf894af1cdea3de2ebf8785b93d55c5df",
+      "subject": "fix: moved dockerfiles to sub repos to be usable by docserver"
+    },
+    {
+      "sha": "9b2ec4e4008880ac9c23d52dfbc49d242bf3b199",
+      "subject": "feat: desktop builds for linux x64"
+    },
+    {
+      "sha": "0c3fe8878be294b98c4efd3e2dc17013cafd4298",
+      "subject": "fix: submodule add"
+    },
+    {
+      "sha": "30cee9b60ffb7d658769f2b0dfc4f88580f65d5b",
+      "subject": "fix: replaced submodules, and added missing"
+    },
+    {
+      "sha": "d8b49fad2e32cf144858a2d2b9d8953870c449f7",
+      "subject": "Updating README"
+    },
+    {
+      "sha": "6cc76a88bc294ad6647aa59b05688ee02fdfb74d",
+      "subject": "Update CHANGELOG.md"
+    },
+    {
+      "sha": "5eb31cac36d0fb5be94d733e8606156e3d342f6f",
+      "subject": "Update submodules"
+    },
+    {
+      "sha": "35e40b1f9a709c4b81b451917813564e9a7917be",
+      "subject": "Update CHANGELOG.md (#21)"
+    },
+    {
+      "sha": "ec9b377f2fd4716c30b25c7110418be93f8e8d5a",
+      "subject": "Update submodules"
+    },
+    {
+      "sha": "898ecd8e6b25be28185278aab62a0d65c52ec7ad",
+      "subject": "Fix version number"
+    },
+    {
+      "sha": "ce21e6e34ea2603c97d18bcfc53ffa17f311308f",
+      "subject": "Restructure bug report template with separate architecture and package type fields"
+    },
+    {
+      "sha": "066c36ca911eea96a417242a0dcca796924c77cd",
+      "subject": "Update version"
+    },
+    {
+      "sha": "60faf367e5634ba4462a0fa258c41a467277bdfc",
+      "subject": "Update winget action regex to include ARM64 (#20)"
+    },
+    {
+      "sha": "f46fef1a6c69987a566b32abcdc147be48213a08",
+      "subject": "Update CHANGELOG.md (#19)"
+    },
+    {
+      "sha": "8d98a5f2e68b99e3a34d4aa82774edbd52a2b12c",
+      "subject": "Update submodules"
+    },
+    {
+      "sha": "7e064689aae31c92365fcb3a32f40035534abe97",
+      "subject": "Update submodules"
+    },
+    {
+      "sha": "4666f867c49ee0692ffe4aea256df69ba41828f8",
+      "subject": "Update CHANGELOG.md"
+    },
+    {
+      "sha": "d9c0d634c44879e2e4410e3558ba8b6d723a9ffc",
+      "subject": "Update CHANGELOG.md (#17)"
+    },
+    {
+      "sha": "e3689152346a4dac1cdf54b00cbfd01413347e61",
+      "subject": "Update submodules"
+    },
+    {
+      "sha": "4cbe8b5c1ba684489b92331c5045f90aa7f2de06",
+      "subject": "Update submodules"
+    },
+    {
+      "sha": "34fcde340a595a031638c63ac3ceca456b8c9314",
+      "subject": "Update CHANGELOG.md (#16)"
+    },
+    {
+      "sha": "14c34f2fe8466aa76e0ffbc63770b094a3b8af8e",
+      "subject": "Update submodules"
+    },
+    {
+      "sha": "0ccf45baafe68f18e3549b4eb65e83ccc579d2d1",
+      "subject": "Update CHANGELOG.md v9.0.3"
+    },
+    {
+      "sha": "6f6130357297556ca35afe584b0cd4a40bda1621",
+      "subject": "Update description"
+    },
+    {
+      "sha": "9a371cfc093b18fc3bc1fbfde8c59809137c7f42",
+      "subject": "Update CHANGELOG.md"
+    },
+    {
+      "sha": "372a4c09da76c7e6b557ffc85859e6413ea04279",
+      "subject": "Update submodules"
+    },
+    {
+      "sha": "981fa8bbdd5da5c60b3d38429abe5e8d7cbbf7ae",
+      "subject": "Update .aspell.en.pws"
+    },
+    {
+      "sha": "0d7707caf8fbe2bb3fc51c8f6102fca8f4f5919c",
+      "subject": "Update CHANGELOG.md"
+    },
+    {
+      "sha": "c192cecf11c15251b68a2f67b6790e09156746ec",
+      "subject": "Update CHANGELOG.md"
+    },
+    {
+      "sha": "1d73fad349a36c52fd77f2ef27c1646cfd6e3761",
+      "subject": "Update CHANGELOG.md"
+    },
+    {
+      "sha": "0390c661ddce22917cea4f848dfdc6506f241c03",
+      "subject": "Delete .github/workflows/append-changelog.yml"
+    },
+    {
+      "sha": "fbd78b1fa46f39a15b0aca8605390c51b1f5c8d5",
+      "subject": "Delete .github/workflows/update-submodules.yml"
+    },
+    {
+      "sha": "9a8063384e34203e2684b9a9c1a0beeaf0eddd09",
+      "subject": "Update CHANGELOG.md"
+    },
+    {
+      "sha": "79f018be5ae8e7fbe162e88ae6db7a3789d3f71c",
+      "subject": "Update CHANGELOG.md (#10) Co-authored-by: Maxim Kadushkin <maxim.kadushkin@onlyoffice.com> Co-committed-by: Maxim Kadushkin <maxim.kadushkin@onlyoffice.com>"
+    },
+    {
+      "sha": "007d5dd2869b51686a72ec56dfada1f55f8a9655",
+      "subject": "Update submodules"
+    },
+    {
+      "sha": "1073979d82d045f9ca93c25b0ec6fced5b539e34",
+      "subject": "feauture/actualize-template (#9)"
+    },
+    {
+      "sha": "c9bf5c1b1161422a3473495904db50e37736f5e8",
+      "subject": "Update WinGet action"
+    },
+    {
+      "sha": "316e57ea50ca62d60fa41cf546ff4a377b7986c8",
+      "subject": "Update submodules"
+    },
+    {
+      "sha": "b7465bb7b22c2d3352a816cb7a1aacc3cc828b63",
+      "subject": "Add v8.3.2 Co-authored-by: Maxim Kadushkin <maxim.kadushkin@onlyoffice.com> Co-committed-by: Maxim Kadushkin <maxim.kadushkin@onlyoffice.com>"
+    },
+    {
+      "sha": "4287a084ed29f5f45242f605a35c8546eeebfdef",
+      "subject": "Update submodules"
+    },
+    {
+      "sha": "54afad1cdce8c56b868448a8746cf91774d851f2",
+      "subject": "Update CHANGELOG.md (#6) Co-authored-by: Maxim Kadushkin <maxim.kadushkin@onlyoffice.com> Co-committed-by: Maxim Kadushkin <maxim.kadushkin@onlyoffice.com>"
+    },
+    {
+      "sha": "3483987ecbebb158839895b04c5b135ddc034cc0",
+      "subject": "Update README.md"
+    },
+    {
+      "sha": "0dc9dbc65f223cfb24009fae262a81c54026200b",
+      "subject": "Update CHANGELOG.md (#5) Co-authored-by: Maxim Kadushkin <maxim.kadushkin@onlyoffice.com> Co-committed-by: Maxim Kadushkin <maxim.kadushkin@onlyoffice.com>"
+    },
+    {
+      "sha": "66e104221084117da55727918f428c4d9c5f1999",
+      "subject": "Update submodules"
+    }
+  ],
+  "checks": {
+    "unit": {
+      "status": "unknown",
+      "required": true,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "note": "recorded before the release gate existed"
+    },
+    "integration": {
+      "status": "unknown",
+      "required": true,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "note": "recorded before the release gate existed"
+    },
+    "e2e": {
+      "status": "unknown",
+      "required": true,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "note": "recorded before the release gate existed"
+    },
+    "build": {
+      "status": "unknown",
+      "required": true,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "note": "recorded before the release gate existed"
+    },
+    "lint": {
+      "status": "unknown",
+      "required": true,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "note": "recorded before the release gate existed"
+    },
+    "typecheck": {
+      "status": "unknown",
+      "required": true,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "note": "recorded before the release gate existed"
+    },
+    "standards": {
+      "status": "unknown",
+      "required": true,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "note": "recorded before the release gate existed"
+    },
+    "deps_audit": {
+      "status": "unknown",
+      "required": true,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "note": "recorded before the release gate existed"
+    },
+    "secret_scan": {
+      "status": "unknown",
+      "required": true,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "note": "recorded before the release gate existed"
+    }
+  },
+  "gate": null,
+  "deployments": [],
+  "seeded": true,
+  "commits_truncated": true
+}

@@ -1,5 +1,7 @@
 # WorkSuite Office
 
+Read INTRODUCTION.md and the WorkSuite global rules (https://github.com/Livezen-Technologies/Worksuite-UI/blob/main/INTRODUCTION.md) first. Where this file conflicts with them, the global rules take precedence (owner decision, 2026-12-06).
+
 ## Versions
 
 Every change that ships gets a new version, in the same pull request:

@@ -1,5 +1,14 @@
 # Change log
 
+## 9.3.10
+
+### Improvements
+
+#### WorkSuite
+
+* Adopted the WorkSuite release standard: a release configuration with a test
+  gate, a roadmap and an introduction for contributors
+
 ## 9.3.9
 
 ### Fixes

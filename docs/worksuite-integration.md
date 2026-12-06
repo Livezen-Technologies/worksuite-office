@@ -48,6 +48,8 @@ phone drawer. WorkSuite Domain and WorkSuite Accounting show how a page without 
   bump here, with a version, changelog and release notes.
 - Do not use WorkSuite UI's `<ws-app-header>` / `<ws-app-sidebar>` or its `worksuite-ui` bundle for this. That is
   not the WorkSuite look.
+  **Owner-approved exception to the global UI-kit rule §1 (owner, 2026-12-06):** the start page does not get the
+  WorkSuite UI frame.
 - The launcher feed has no `office` tile yet in admin-shell's fallback list (`FALLBACK_APPS` / `EXTRA_APPS`), so
   other apps only show WorkSuite Office when OneAuth's launcher registry lists it.
 - The editors keep the Euro-Office editor toolbar. Inside a desktop window that toolbar is the document UI,

@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "app": "worksuite-office",
+  "version": "9.3.10",
+  "build": 1,
+  "date": "2026-12-06",
+  "commit": "393d6e3c2717e1086c5c86f6bebfbb5e8957b447",
+  "previous": "9.3.9",
+  "changes": [
+    {
+      "type": "changed",
+      "summary": "Adopted the WorkSuite release standard: a release configuration with a test gate, a roadmap and an introduction for contributors",
+      "prs": [],
+      "commits": [],
+      "area": "WorkSuite"
+    }
+  ],
+  "roadmap": [
+    "OFF-REL-01"
+  ],
+  "commits": [
+    {
+      "sha": "0439a15e194a9ede9e7da8cafe8fda179102e3b0",
+      "subject": "docs: final conformance sweep (updated introduction template, SSO-ONEAUTH and COMMERCE-STORE-FINANCE roadmap items)"
+    },
+    {
+      "sha": "9e704b64090fc5b44b75c1de719e135e84bfc724",
+      "subject": "Start page exception: remove the vendored kit and start-page roadmap items, fix 9.3.10 wording"
+    },
+    {
+      "sha": "f27eb9cdf3758d4c295b08b69770028fd005ecfc",
+      "subject": "Start page: keep the original rule (no WorkSuite UI frame), owner-approved exception"
+    },
+    {
+      "sha": "47ae3db98996edd745a38542ab3f259e5301d8ed",
+      "subject": "Spellchecker: add roadmap"
+    },
+    {
+      "sha": "393d6e3c2717e1086c5c86f6bebfbb5e8957b447",
+      "subject": "Release 9.3.10"
+    },
+    {
+      "sha": "85b1ee8c1f24f5df7ca611318a3beae5abb71b4f",
+      "subject": "WorkSuite UI 0.3.0 rollout: release standard, vendored kit, roadmap and gate"
+    },
+    {
+      "sha": "dbcc635a83006162994e89f9a85cadfc9fc889b1",
+      "subject": "Merge main into the WorkSuite document engine branding branch"
+    },
+    {
+      "sha": "8b408f8cd0e7755524324b2946089b1df6ec0da4",
+      "subject": "Merge pull request #186 from Livezen-Technologies/claude/great-volta-bsfd70"
+    },
+    {
+      "sha": "0d972108e97410205061b746137c57ef1b89487c",
+      "subject": "Point the integration notes at the WorkSuite admin shell"
+    },
+    {
+      "sha": "323c7cd8d9a426eb74624212331ffaa4f4a260eb",
+      "subject": "Document the WorkSuite integration status (shell, OneAuth, API Manager)"
+    },
+    {
+      "sha": "4a9eae1b4b97156c8daad227bf3c1e39d1b3fc9d",
+      "subject": "Merge pull request #171 from Livezen-Technologies/docs/worksuitecloud-link"
+    },
+    {
+      "sha": "3379b3b9dca2929b604f5957549bede316ef1452",
+      "subject": "README: link to the WorkSuite Office page on worksuitecloud.com"
+    }
+  ],
+  "checks": {
+    "unit": {
+      "required": true,
+      "at": "2026-12-06T16:18:51Z",
+      "where": "local",
+      "commit": "0439a15e194a9ede9e7da8cafe8fda179102e3b0",
+      "status": "passed",
+      "exit_code": 0,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "duration_s": 0.5,
+      "log": "test_online_branding_without_desktop_sources (test_product_name.ProductNameTests.test_online_branding_without_desktop_sources) ... ok\ntest_prose_and_compatibility_identifiers (test_product_name.ProductNameTests.test_prose_and_compatibility_identifiers) ... ok\ntest_resource_encodings_theme_package_and_repeat_run (test_product_name.ProductNameTests.test_resource_encodings_theme_package_and_repeat_run) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.054s\n\nOK\nWorkSuite Document Engine: branded 2 source/resource files as WorkSuite Office\nWorkSuite Document Engine: branded 0 source/resource files as WorkSuite Office\nWorkSuite Document Engine: branded 0 source/resource files as WorkSuite Office"
+    },
+    "integration": {
+      "required": true,
+      "at": "2026-12-06T16:18:52Z",
+      "where": "local",
+      "commit": "0439a15e194a9ede9e7da8cafe8fda179102e3b0",
+      "status": "passed",
+      "exit_code": 0,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "duration_s": 0.2,
+      "log": "Version 9.3.10 everywhere, with its changelog and release notes."
+    },
+    "e2e": {
+      "required": true,
+      "at": "2026-12-06T16:18:52Z",
+      "where": "local",
+      "commit": "0439a15e194a9ede9e7da8cafe8fda179102e3b0",
+      "status": "failed",
+      "exit_code": 1,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "duration_s": 0,
+      "log": ""
+    },
+    "build": {
+      "required": true,
+      "at": "2026-12-06T16:18:52Z",
+      "where": "local",
+      "commit": "0439a15e194a9ede9e7da8cafe8fda179102e3b0",
+      "status": "passed",
+      "exit_code": 0,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "duration_s": 0.5,
+      "log": ""
+    },
+    "lint": {
+      "required": true,
+      "at": "2026-12-06T16:18:53Z",
+      "where": "local",
+      "commit": "0439a15e194a9ede9e7da8cafe8fda179102e3b0",
+      "status": "passed",
+      "exit_code": 0,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "duration_s": 11,
+      "log": "markdownlint-cli2 v0.18.1 (markdownlint v0.38.0)\nFinding: CHANGELOG.md\nLinting: 1 file(s)\nSummary: 0 error(s)"
+    },
+    "typecheck": {
+      "required": true,
+      "at": "2026-12-06T16:19:04Z",
+      "where": "local",
+      "commit": "0439a15e194a9ede9e7da8cafe8fda179102e3b0",
+      "status": "passed",
+      "exit_code": 0,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "duration_s": 0.3,
+      "log": ""
+    },
+    "standards": {
+      "required": true,
+      "at": "2026-12-06T16:19:04Z",
+      "where": "local",
+      "commit": "0439a15e194a9ede9e7da8cafe8fda179102e3b0",
+      "status": "failed",
+      "exit_code": 1,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "duration_s": 0.2,
+      "log": "build/editors/apps/pdfeditor/main/app/view/ConvertTab.js:23  raw-hex  #fff\nbuild/editors/apps/pdfeditor/main/app/view/ConvertTab.js:25  raw-hex  #2b579a\nbuild/editors/apps/pdfeditor/main/app/view/ConvertTab.js:26  raw-hex  #7a4fbf\nbuild/editors/apps/pdfeditor/main/app/view/ConvertTab.js:27  raw-hex  #fff\nbuild/editors/apps/pdfeditor/main/app/view/ConvertTab.js:28  raw-hex  #5c6b7a\nbuild/editors/apps/pdfeditor/main/app/view/ConvertTab.js:29  raw-hex  #d9541e\nbuild/editors/apps/pdfeditor/main/app/view/ConvertTab.js:30  raw-hex  #2e8b57\nbuild/editors/apps/pdfeditor/main/app/view/ConvertTab.js:31  raw-hex  #69707a\nbuild/editors/apps/pdfeditor/main/app/view/ConvertTab.js:35  raw-hex  #444\n\n12 standards violation(s). See documentation/standards.md."
+    },
+    "deps_audit": {
+      "required": true,
+      "at": "2026-12-06T16:19:04Z",
+      "where": "local",
+      "commit": "0439a15e194a9ede9e7da8cafe8fda179102e3b0",
+      "status": "passed",
+      "exit_code": 0,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "duration_s": 0,
+      "log": "no package manifest in this repository (dependencies are the pinned submodules)"
+    },
+    "secret_scan": {
+      "required": true,
+      "at": "2026-12-06T16:19:04Z",
+      "where": "local",
+      "commit": "0439a15e194a9ede9e7da8cafe8fda179102e3b0",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "findings": 0,
+      "allowed": 0,
+      "files": 65,
+      "duration_s": 0.2,
+      "log": "65 file(s) scanned, 0 finding(s), 0 allowed"
+    }
+  },
+  "gate": {
+    "passed": false,
+    "at": "2026-12-06T16:19:04Z",
+    "commit": "0439a15e194a9ede9e7da8cafe8fda179102e3b0",
+    "where": "local",
+    "dirty": false,
+    "required": [
+      "unit",
+      "integration",
+      "e2e",
+      "build",
+      "lint",
+      "typecheck",
+      "standards",
+      "deps_audit",
+      "secret_scan"
+    ],
+    "failed": [
+      "e2e",
+      "standards"
+    ],
+    "missing": []
+  },
+  "deployments": []
+}
