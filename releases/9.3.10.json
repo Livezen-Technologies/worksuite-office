@@ -13,19 +13,20 @@
       "prs": [],
       "commits": [],
       "area": "WorkSuite"
-    },
-    {
-      "type": "changed",
-      "summary": "Added the WorkSuite UI 0.3.0 packages, ready for the start page",
-      "prs": [],
-      "commits": [],
-      "area": "WorkSuite"
     }
   ],
   "roadmap": [
     "OFF-REL-01"
   ],
   "commits": [
+    {
+      "sha": "9e704b64090fc5b44b75c1de719e135e84bfc724",
+      "subject": "Start page exception: remove the vendored kit and start-page roadmap items, fix 9.3.10 wording"
+    },
+    {
+      "sha": "f27eb9cdf3758d4c295b08b69770028fd005ecfc",
+      "subject": "Start page: keep the original rule (no WorkSuite UI frame), owner-approved exception"
+    },
     {
       "sha": "47ae3db98996edd745a38542ab3f259e5301d8ed",
       "subject": "Spellchecker: add roadmap"
@@ -66,22 +67,22 @@
   "checks": {
     "unit": {
       "required": true,
-      "at": "2026-12-06T13:35:19Z",
+      "at": "2026-12-06T14:07:43Z",
       "where": "local",
-      "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
+      "commit": "9e704b64090fc5b44b75c1de719e135e84bfc724",
       "status": "passed",
       "exit_code": 0,
       "passed": null,
       "failed": null,
       "skipped": null,
-      "duration_s": 0.2,
-      "log": "test_online_branding_without_desktop_sources (test_product_name.ProductNameTests.test_online_branding_without_desktop_sources) ... ok\ntest_prose_and_compatibility_identifiers (test_product_name.ProductNameTests.test_prose_and_compatibility_identifiers) ... ok\ntest_resource_encodings_theme_package_and_repeat_run (test_product_name.ProductNameTests.test_resource_encodings_theme_package_and_repeat_run) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.035s\n\nOK\nWorkSuite Document Engine: branded 2 source/resource files as WorkSuite Office\nWorkSuite Document Engine: branded 0 source/resource files as WorkSuite Office\nWorkSuite Document Engine: branded 0 source/resource files as WorkSuite Office"
+      "duration_s": 1.8,
+      "log": "test_online_branding_without_desktop_sources (test_product_name.ProductNameTests.test_online_branding_without_desktop_sources) ... ok\ntest_prose_and_compatibility_identifiers (test_product_name.ProductNameTests.test_prose_and_compatibility_identifiers) ... ok\ntest_resource_encodings_theme_package_and_repeat_run (test_product_name.ProductNameTests.test_resource_encodings_theme_package_and_repeat_run) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.023s\n\nOK\nWorkSuite Document Engine: branded 2 source/resource files as WorkSuite Office\nWorkSuite Document Engine: branded 0 source/resource files as WorkSuite Office\nWorkSuite Document Engine: branded 0 source/resource files as WorkSuite Office"
     },
     "integration": {
       "required": true,
-      "at": "2026-12-06T13:35:20Z",
+      "at": "2026-12-06T14:07:44Z",
       "where": "local",
-      "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
+      "commit": "9e704b64090fc5b44b75c1de719e135e84bfc724",
       "status": "passed",
       "exit_code": 0,
       "passed": null,
@@ -92,9 +93,9 @@
     },
     "e2e": {
       "required": true,
-      "at": "2026-12-06T13:35:20Z",
+      "at": "2026-12-06T14:07:45Z",
       "where": "local",
-      "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
+      "commit": "9e704b64090fc5b44b75c1de719e135e84bfc724",
       "status": "failed",
       "exit_code": 1,
       "passed": null,
@@ -105,48 +106,48 @@
     },
     "build": {
       "required": true,
-      "at": "2026-12-06T13:35:20Z",
+      "at": "2026-12-06T14:07:45Z",
       "where": "local",
-      "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
+      "commit": "9e704b64090fc5b44b75c1de719e135e84bfc724",
       "status": "passed",
       "exit_code": 0,
       "passed": null,
       "failed": null,
       "skipped": null,
-      "duration_s": 0.2,
+      "duration_s": 0.4,
       "log": ""
     },
     "lint": {
       "required": true,
-      "at": "2026-12-06T13:35:20Z",
+      "at": "2026-12-06T14:07:45Z",
       "where": "local",
-      "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
+      "commit": "9e704b64090fc5b44b75c1de719e135e84bfc724",
       "status": "passed",
       "exit_code": 0,
       "passed": null,
       "failed": null,
       "skipped": null,
-      "duration_s": 2.9,
+      "duration_s": 6.7,
       "log": "markdownlint-cli2 v0.18.1 (markdownlint v0.38.0)\nFinding: CHANGELOG.md\nLinting: 1 file(s)\nSummary: 0 error(s)"
     },
     "typecheck": {
       "required": true,
-      "at": "2026-12-06T13:35:23Z",
+      "at": "2026-12-06T14:07:52Z",
       "where": "local",
-      "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
+      "commit": "9e704b64090fc5b44b75c1de719e135e84bfc724",
       "status": "passed",
       "exit_code": 0,
       "passed": null,
       "failed": null,
       "skipped": null,
-      "duration_s": 0.2,
+      "duration_s": 1.4,
       "log": ""
     },
     "standards": {
       "required": true,
-      "at": "2026-12-06T13:35:23Z",
+      "at": "2026-12-06T14:07:53Z",
       "where": "local",
-      "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
+      "commit": "9e704b64090fc5b44b75c1de719e135e84bfc724",
       "status": "failed",
       "exit_code": 1,
       "passed": null,
@@ -157,9 +158,9 @@
     },
     "deps_audit": {
       "required": true,
-      "at": "2026-12-06T13:35:23Z",
+      "at": "2026-12-06T14:07:53Z",
       "where": "local",
-      "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
+      "commit": "9e704b64090fc5b44b75c1de719e135e84bfc724",
       "status": "passed",
       "exit_code": 0,
       "passed": null,
@@ -170,24 +171,24 @@
     },
     "secret_scan": {
       "required": true,
-      "at": "2026-12-06T13:35:23Z",
+      "at": "2026-12-06T14:07:53Z",
       "where": "local",
-      "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
+      "commit": "9e704b64090fc5b44b75c1de719e135e84bfc724",
       "status": "passed",
       "passed": null,
       "failed": null,
       "skipped": null,
       "findings": 0,
       "allowed": 0,
-      "files": 67,
-      "duration_s": 0.2,
-      "log": "67 file(s) scanned, 0 finding(s), 0 allowed"
+      "files": 65,
+      "duration_s": 0.1,
+      "log": "65 file(s) scanned, 0 finding(s), 0 allowed"
     }
   },
   "gate": {
     "passed": false,
-    "at": "2026-12-06T13:35:23Z",
-    "commit": "47ae3db98996edd745a38542ab3f259e5301d8ed",
+    "at": "2026-12-06T14:07:53Z",
+    "commit": "9e704b64090fc5b44b75c1de719e135e84bfc724",
     "where": "local",
     "dirty": false,
     "required": [
